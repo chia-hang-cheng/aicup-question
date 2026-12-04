@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI數感盃出題體驗課｜簡報使用說明</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --navy:#2A3F54;--navy-deep:#17293A;--teal:#006689;--teal-deep:#004F6B;--azure:#30B6E5;--sky:#5FD0F5;
+  --mist:#E7F5F9;--tint:#EFF7FC;--line:#D5E3EC;--gray:#6C7C89;--alert:#D6414B;--alert-soft:#FCECEE;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF;color:var(--navy);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.75}
+a{color:var(--teal);font-weight:700}
+.hero{background:var(--navy-deep);color:#fff;padding:56px 24px 48px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(48,182,229,.35),rgba(48,182,229,0) 70%)}
+.wrap{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.hero .k{display:inline-block;font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--sky);margin-bottom:10px}
+.hero h1{margin:0 0 10px;font-size:40px;font-weight:900;line-height:1.3}
+.hero p{margin:0;color:#C9DCE8;font-size:18px}
+nav.toc{background:var(--tint);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 24px;font-size:15px}
+nav.toc a{text-decoration:none;color:var(--teal-deep)}
+main.wrap{padding:8px 24px 64px}
+section{padding-top:28px}
+h2{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:900;margin:24px 0 14px;color:var(--navy-deep)}
+h2 .n{font-family:"Play","Noto Sans TC",sans-serif;font-weight:700;color:#fff;background:var(--teal);border-radius:10px;
+  min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+h3{font-size:20px;font-weight:900;margin:22px 0 8px;color:var(--teal-deep)}
+p{margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:14px 0}
+.card{border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:18px 20px;background:#fff;box-shadow:0 4px 14px rgba(23,41,58,.06)}
+.card.alt{border-top-color:var(--azure)}
+.card h3{margin-top:0}
+.card ul{margin:6px 0 0;padding-left:1.2em}
+.url{display:block;word-break:break-all;background:var(--tint);border-radius:8px;padding:6px 10px;margin:8px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mist);color:var(--teal-deep);font-weight:900}
+td:first-child{white-space:nowrap}
+kbd{display:inline-block;min-width:30px;padding:2px 9px;margin:1px 2px;border:1px solid var(--line-mid,#AFC6D4);border-bottom-width:3px;
+  border-radius:7px;background:#fff;font-family:"Play","Noto Sans TC",sans-serif;font-weight:700;font-size:15px;text-align:center;color:var(--navy-deep)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--mist);color:var(--teal-deep);margin-left:6px;white-space:nowrap}
+.tag.cloud{background:#E6F0FF;color:#28508C}
+.tag.gh{background:#E8F7EE;color:#1E6B3D}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 0 10px 52px;border-bottom:1px dashed var(--line)}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;
+  background:var(--azure);color:#fff;font-family:"Play",sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tip,.warn{border-radius:12px;padding:12px 16px;margin:14px 0}
+.tip{background:var(--tint);border-left:5px solid var(--azure)}
+.warn{background:var(--alert-soft);border-left:5px solid var(--alert)}
+.warn b:first-child,.tip b:first-child{display:block;margin-bottom:2px}
+figure{margin:14px 0}
+figure img{display:block;max-width:100%;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(23,41,58,.08)}
+figcaption{font-size:14px;color:var(--gray);margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.side{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.two,.side{grid-template-columns:1fr}.hero h1{font-size:30px}}
+footer{border-top:1px solid var(--line);color:var(--gray);font-size:14px;padding:18px 24px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="k">2027 AI數感盃｜講師用</span>
+  <h1>出題體驗課 簡報使用說明</h1>
+  <p>兩個版本怎麼選、上課前怎麼設定場次和講師介紹、上課時的快捷鍵。</p>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#ver">1 兩個版本</a><a href="#before">2 上課前設定</a><a href="#keys">3 快捷鍵</a>
+  <a href="#page">4 頁面上的互動</a><a href="#gh">5 用學校電腦</a><a href="#faq">6 常見問題</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="ver">
+<h2><span class="n">1</span>兩個版本，內容一樣</h2>
+<p>簡報有兩個網址，投影片和講者備註完全相同，差在<b>要不要登入</b>和<b>場次存在哪裡</b>。</p>
+<div class="cards">
+  <div class="card">
+    <h3>claude.ai 版 <span class="tag cloud">自己的電腦</span></h3>
+    <a class="url" href="https://claude.ai/artifact/PxbAVNNKLpMimRwHPFXYti">https://claude.ai/artifact/PxbAVNNKLpMimRwHPFXYti</a>
+    <ul>
+      <li>要用公司的 Claude 帳號登入（組織成員才打得開）</li>
+      <li>場次存在雲端，<b>所有同事都看得到、可以共用</b></li>
+      <li>新增、修改場次要有「可互動」以上的權限</li>
+      <li>編輯者可以按 <kbd>E</kbd> 直接改簡報上的字</li>
+    </ul>
+  </div>
+  <div class="card alt">
+    <h3>GitHub 公開版 <span class="tag gh">學校電腦</span></h3>
+    <a class="url" href="https://chia-hang-cheng.github.io/aicup-question/">https://chia-hang-cheng.github.io/aicup-question/</a>
+    <ul>
+      <li>不用登入，打開網址就能用</li>
+      <li>一樣可以按 <kbd>S</kbd> 設定場次、上傳 QR、放講師介紹</li>
+      <li>但場次<b>只存在這台電腦的這個瀏覽器</b>，別台電腦看不到</li>
+      <li>不能改簡報上的字；要改請找課程負責人改好再更新網站</li>
+    </ul>
+  </div>
+</div>
+<div class="tip"><b>怎麼選？</b>用自己的筆電上課 → claude.ai 版；只能用學校的電腦 → GitHub 公開版（第 5 節有完整步驟）。</div>
+</section>
+
+<section id="before">
+<h2><span class="n">2</span>上課前：建立這一場的場次</h2>
+<p>每一場課建一個「場次」，裡面放這場的類型、學生登入 QR 和講師介紹。建好之後，簡報會自動換成這一場要用的頁面。</p>
+
+<div class="side">
+<div>
+<ol class="steps">
+  <li>打開簡報，按 <kbd>S</kbd>（或右下角「場次」按鈕），打開場次設定。</li>
+  <li>「目前場次」選 <b>＋ 新增場次</b>，填場次名稱，例如「1210 某某國小 五年級」。</li>
+  <li><b>場次類型</b>：入校（學校老師給帳號）或工作坊（家長申請帳號）。工作坊會自動換成家長申請帳號的頁面，拿掉發平板、登入編號、登入 QR 那幾頁。</li>
+  <li><b>數感盃登入 QR</b>（入校才需要）：學校老師給的是圖片就按「上傳 QR 圖片」；給的是連結就貼在「或貼網址」，會自動產生 QR；也可以在面板裡直接 <kbd>Ctrl</kbd>+<kbd>V</kbd> 貼上截圖。</li>
+  <li><b>講師介紹頁</b>（選用）：勾「放講師介紹頁」，填姓名、頭銜、介紹（一行一點，最多 5 行），可以上傳照片。</li>
+  <li>按 <b>儲存並套用</b>。簡報會重新整理，左上角出現「場次：你的場次名稱」。</li>
+</ol>
+<div class="tip"><b>講師清單</b>存過一次的講師會留在「選講師」清單裡，下次選名字就自動帶入；新增場次時也會先帶入你上次用的講師。</div>
+<div class="tip"><b>工作坊、家長開場後離場</b>勾「加入的段落 → 家長先登入帳號」：第 2 頁會變成教家長登入的頁面，中段的申請帳號頁換成孩子自己重新登入的 QR 頁。</div>
+</div>
+<figure><img src="img/panel.png" alt="場次設定面板"><figcaption>場次設定面板（按 S 打開）</figcaption></figure>
+</div>
+
+<h3>設定好之後，簡報會變成這樣</h3>
+<div class="two">
+  <figure><img src="img/intro.jpg" alt="講師介紹頁"><figcaption>第 2 頁：講師介紹（有勾才會出現）</figcaption></figure>
+  <figure><img src="img/qr.jpg" alt="學生帳號登入頁顯示這一場的 QR"><figcaption>學生帳號登入頁：顯示這一場的 QR 和場次名稱</figcaption></figure>
+</div>
+<div class="warn"><b>上課前一定要做</b>翻到「學生帳號登入」那頁，確認 QR 是這一場的；用手機掃一次，看會不會進到「和 πmi 一起創意出題」。</div>
+<p>要換場次或回到沒有設定的樣子：按 <kbd>S</kbd>，在「目前場次」選別的場次，或選「只看母版：入校版／工作坊版」。不要的場次可以在面板最下面按「刪除這個場次」（要按兩次確認）。</p>
+</section>
+
+<section id="keys">
+<h2><span class="n">3</span>快捷鍵</h2>
+<p>先用滑鼠點一下簡報畫面，鍵盤和簡報筆才有反應。</p>
+<table>
+  <tr><th>按鍵</th><th>功能</th></tr>
+  <tr><td><kbd>→</kbd> <kbd>空白鍵</kbd> <kbd>PageDown</kbd></td><td>下一步。這頁有「點一下揭曉」的內容時，會先一步一步揭曉，全部出完才翻下一頁。點畫面右側也可以。</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>PageUp</kbd></td><td>上一步。這頁已經揭曉過的，會先一步一步收回，收完才回上一頁。點畫面左側也可以。</td></tr>
+  <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>跳到第一頁／最後一頁</td></tr>
+  <tr><td><kbd>F</kbd> 或 <kbd>F5</kbd></td><td>切換全螢幕（不會重新整理網頁）</td></tr>
+  <tr><td><kbd>P</kbd></td><td><b>規劃模式</b>：在畫面下方展開這一頁的講者備註（重點、可以這樣說的逐字稿、參考答案）。再按一次收起。備課時很好用。</td></tr>
+  <tr><td><kbd>O</kbd></td><td>總覽：所有頁面的縮圖，點一下跳過去。<kbd>Esc</kbd> 關閉。</td></tr>
+  <tr><td><kbd>S</kbd></td><td>場次設定（見第 2 節）</td></tr>
+  <tr><td><kbd>M</kbd></td><td>開／關進場動畫（電腦比較慢、畫面會卡時可以關掉）</td></tr>
+  <tr><td><kbd>G</kbd></td><td>顯示內容安全範圍的輔助線（檢查投影機會不會切到邊，平常用不到）</td></tr>
+  <tr><td><kbd>E</kbd> <span class="tag cloud">claude.ai 版</span></td><td>編輯模式：點畫面上的字直接改，按「儲存」存回雲端。只有簡報的編輯者能用，改了所有人都會看到，請小心。</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>關閉總覽、場次設定</td></tr>
+</table>
+<div class="tip"><b>簡報筆</b>常見簡報筆的下一頁（<kbd>↓</kbd> <kbd>Enter</kbd>）、上一頁（<kbd>↑</kbd>）、播放鍵（<kbd>F5</kbd>）都可以用。按了沒反應時，右下角會顯示收到的按鍵名稱；畫面上方出現紅色「簡報筆沒反應？先用滑鼠點一下畫面」時，用滑鼠點一下簡報就好。</div>
+</section>
+
+<section id="page">
+<h2><span class="n">4</span>頁面上的互動</h2>
+<div class="cards">
+  <div class="card"><h3>點一下揭曉</h3><p>有「先請同學說，再點一下看老師的」或「點一下，看下一步」提示的頁面，先讓學生說，再按 <kbd>→</kbd> 或點那一塊，老師的示範才會出現。步驟 1、步驟 2、四種卡關都是這樣設計的。離開再回來，會重新從頭開始。</p></div>
+  <div class="card"><h3>倒數計時器</h3><p>右下角的時間點一下開始，再點一下暫停；時間到會變紅，再點一下重來。開始前可以按旁邊的 <b>－／＋</b> 調整分鐘數，這台電腦會記住你上次設定的時間。</p></div>
+  <div class="card"><h3>角落的小 QR</h3><p>「和 πmi 聊」「寫題目」頁右上角有一個小的登入 QR，給還沒登入的學生掃，內容跟登入頁同一個（入校）。工作坊會換成「創作與投稿專區」的 QR。</p></div>
+</div>
+</section>
+
+<section id="gh">
+<h2><span class="n">5</span>用學校電腦上課（GitHub 公開版）</h2>
+<ol class="steps">
+  <li>用學校電腦的 Chrome 或 Edge 打開 <a href="https://chia-hang-cheng.github.io/aicup-question/">chia-hang-cheng.github.io/aicup-question</a>。第一次開會比較慢，<b>上課前 10 分鐘先開好</b>，讓圖片和字型載完。</li>
+  <li>按 <kbd>S</kbd>，照第 2 節新增這一場的場次（入校要放 QR；要講師介紹就勾起來填好）。</li>
+  <li>按「儲存並套用」，翻到「學生帳號登入」頁確認 QR 正確。</li>
+  <li>按 <kbd>F</kbd> 全螢幕，回到第一頁開始上課。</li>
+</ol>
+<div class="warn"><b>場次只存在這台電腦</b>設定存在這台電腦的這個瀏覽器裡，不會上傳到網路。換一台電腦、換一個瀏覽器、用無痕視窗，或學校電腦重新開機會還原的，都要重新設定一次。上課要用的 QR 圖片或網址請自己留一份（例如存在雲端硬碟或手機），到現場才能再上傳。</div>
+<div class="tip"><b>先在自己電腦練習</b>可以先用自己的電腦打開 GitHub 版，按 <kbd>S</kbd> 試著建一個場次，熟悉流程；這個測試場次只會留在你自己的電腦上，不會影響別人。</div>
+<p>GitHub 版的投影片內容是匯出當下的版本。簡報有更新時，課程負責人會重新匯出網站，大約 1 分鐘後生效，重新整理網頁就是新版。</p>
+</section>
+
+<section id="faq">
+<h2><span class="n">6</span>常見問題</h2>
+<table>
+  <tr><th>狀況</th><th>怎麼辦</th></tr>
+  <tr><td>按鍵、簡報筆沒反應</td><td>用滑鼠點一下簡報畫面（游標停在網址列或別的視窗時，按鍵送不進簡報）。</td></tr>
+  <tr><td>登入頁顯示「本場登入 QR 還沒設定」</td><td>這個場次沒有放 QR，或目前在「只看母版」。按 <kbd>S</kbd> 確認目前場次，補上 QR 後儲存。</td></tr>
+  <tr><td>看不到講師介紹頁</td><td>按 <kbd>S</kbd>，確認「放講師介紹頁」有勾，再按儲存並套用。</td></tr>
+  <tr><td>頁數和我記得的不一樣</td><td>入校、工作坊會拿掉不同的頁；有沒有講師介紹、有沒有勾家長先登入，頁數也會變。以畫面右下的頁碼為準。</td></tr>
+  <tr><td>claude.ai 版按 <kbd>S</kbd> 說只能檢視</td><td>你的權限是「可檢視」，請簡報擁有者把你設成「可互動」以上。</td></tr>
+  <tr><td>沒有公司的 Claude 帳號</td><td>用 GitHub 公開版，功能一樣，只是場次存在自己的電腦。</td></tr>
+  <tr><td>想看每一頁怎麼帶</td><td>按 <kbd>P</kbd> 打開講者備註；完整的教學流程和兩節教師手冊在課程的雲端資料夾。</td></tr>
+</table>
+</section>
+
+</main>
+<footer>2027 AI數感盃 出題體驗課｜數感實驗室</footer>
+</body>
+</html>

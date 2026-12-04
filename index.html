@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>AI數感盃出題體驗課</title>
+<meta name="description" content="2027 AI數感盃出題體驗課（兩堂 × 40 分鐘）授課簡報">
+<link rel="preload" href="local-db.js" as="script">
+<link rel="preload" href="cloud.js" as="script">
+<link rel="preload" href="editor-cloud.js" as="script">
+<link rel="preload" href="presenter.js" as="script">
+<link rel="preload" href="autocol.js" as="script">
+<link rel="preload" href="lazyload.js" as="script">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="student.css">
+<link rel="stylesheet" href="q.css">
+<link rel="stylesheet" href="cloud.css">
+<style>html,body{background:#FFFFFF;}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nl-logo" viewBox="0 0 162.16 45.83"><g id="c"><path d="M45.83,22.92c0-3.53-2.56-6.46-5.93-7.03.32-.45.59-.93.79-1.43.35-.86.52-1.77.52-2.69,0-.23-.01-.46-.03-.68-.04-.46-.13-.91-.26-1.35-.33-1.1-.93-2.15-1.8-3.02-1.4-1.4-3.22-2.09-5.05-2.09-1.45,0-2.89.44-4.12,1.32,0,0,0,0,0,0-.58-3.37-3.5-5.93-7.03-5.93s-6.46,2.56-7.03,5.93c-.45-.32-.93-.59-1.43-.79-.86-.35-1.77-.52-2.69-.52-.46,0-.91.04-1.36.13-1.35.26-2.64.92-3.69,1.96-2.5,2.5-2.75,6.38-.78,9.17-3.37.58-5.93,3.5-5.93,7.03s2.56,6.46,5.93,7.03c-.32.45-.59.93-.79,1.43-.09.22-.16.43-.23.65-.13.44-.22.89-.26,1.35-.02.23-.03.46-.03.68,0,1.83.7,3.66,2.09,5.05.83.83,1.81,1.4,2.85,1.74.1.03.2.06.3.09.37.1.75.18,1.13.22.26.03.51.05.77.05s.53-.02.8-.05c.34-.04.68-.1,1.02-.19.15-.04.3-.08.45-.13.65-.22,1.28-.53,1.85-.93.58,3.36,3.5,5.93,7.03,5.93s6.46-2.56,7.03-5.93c0,0,0,0,0,0,1.23.87,2.67,1.31,4.12,1.31,1.83,0,3.66-.7,5.05-2.09,2.5-2.5,2.75-6.38.78-9.17,3.37-.58,5.93-3.5,5.93-7.03ZM16.31,38.61c-1.21,1.21-2.83,1.88-4.54,1.88s-3.33-.67-4.54-1.88c-1.21-1.21-1.88-2.83-1.88-4.54,0-1.48.5-2.89,1.42-4.03.13,0,.26.02.39.02,2.11,0,4.01-.92,5.31-2.38,1.45.16,2.8.79,3.85,1.84,1.21,1.21,1.88,2.83,1.88,4.54s-.67,3.33-1.88,4.54ZM40.49,34.07c0,1.72-.67,3.33-1.88,4.54-1.21,1.21-2.83,1.88-4.54,1.88s-3.31-.66-4.52-1.86l-.02-.02-15.25-15.25c0-.15.02-.29.02-.44,0-3.95-3.2-7.15-7.15-7.15-.13,0-.26.01-.39.02-.92-1.14-1.42-2.54-1.42-4.03,0-1.72.67-3.33,1.88-4.54,1.21-1.21,2.83-1.88,4.54-1.88s3.31.66,4.53,1.86l.03.04.02.02,15.22,15.22c0,.15-.02.29-.02.44,0,3.95,3.2,7.15,7.15,7.15.13,0,.26-.01.39-.02.92,1.14,1.42,2.54,1.42,4.03ZM39.07,15.79c-.13,0-.26-.02-.39-.02-2.11,0-4.01.92-5.31,2.38-1.45-.16-2.8-.79-3.85-1.84-1.21-1.21-1.88-2.83-1.88-4.54s.67-3.33,1.88-4.54,2.83-1.88,4.54-1.88,3.33.67,4.54,1.88,1.88,2.83,1.88,4.54c0,1.48-.5,2.89-1.42,4.03Z" fill="currentColor" stroke-width="0"/><path d="M59.1,17.51h5.55v1.13h-1.86c-.47.85-.98,1.57-1.54,2.13.91.35,1.83.72,2.74,1.11l-.74,1.2c-1.03-.49-2.07-.95-3.12-1.38-.08.04-.15.08-.23.14-1.27.72-2.95,1.13-5.06,1.22l-.34-1.32c1.67.01,3.04-.2,4.11-.64-.89-.34-1.78-.65-2.68-.93.41-.49.78-1,1.12-1.53h-2.43v-1.13h3.1c.21-.39.41-.79.59-1.2h-3.19v-3.49h3.78v-.97h-3.44v-2.25h-.91v-1.05h.91v-2.35h3.44v-1.05h1.33v1.05h3.44v2.35h1.2v1.05h-1.2v2.25h-3.44v.97h3.8v3.49h-4.26c-.21.43-.44.83-.67,1.2ZM58.89,13.86h-2.49v1.4h2.49v-1.4ZM56.72,8.54h2.17v-1.3h-2.17v1.3ZM58.89,9.59h-2.17v1.2h2.17v-1.2ZM61.4,18.63h-3c-.23.32-.46.63-.68.93.73.23,1.48.48,2.22.74.53-.44,1.02-1,1.46-1.67ZM60.22,8.54h2.17v-1.3h-2.17v1.3ZM62.39,9.59h-2.17v1.2h2.17v-1.2ZM62.73,13.86h-2.51v1.4h2.51v-1.4ZM64.12,12.91c1.37-1.8,2.31-4.42,2.83-7.86l1.39.1c-.19,1.05-.41,2.03-.65,2.93h4.54v1.42h-1.12v1.59c0,2.81-.61,5.32-1.84,7.53.75,1.14,1.76,2.26,3.02,3.38l-1.03,1.09c-1.12-1.07-2.04-2.14-2.78-3.2-.81,1.16-1.81,2.24-3,3.22l-.95-1.18c1.29-1,2.35-2.11,3.16-3.36-.2-.38-.38-.75-.53-1.13-.52-1.25-.91-2.88-1.16-4.89-.29.56-.61,1.07-.95,1.53l-.93-1.16ZM68.47,17.2c.9-1.81,1.35-3.85,1.35-6.11v-1.59h-2.57c-.1.31-.2.61-.3.89.27,2.86.74,5.04,1.41,6.56.04.09.08.17.11.25Z" fill="currentColor" stroke-width="0"/><path d="M80.03,7.13h9.2v-1.98h1.37v1.98h3.95v1.26h-3.95c.03,2.39.12,4.44.29,6.13,1.17-1.22,2.03-2.63,2.59-4.23l1.18.52c-.7,2.1-1.88,3.91-3.54,5.45.09.57.18,1.08.29,1.53.53,2.28,1.03,3.41,1.5,3.41.37,0,.72-1,1.06-3.01l1.05,1.01c-.51,2.48-1.21,3.73-2.11,3.73-1.08,0-1.97-1.43-2.66-4.29-.11-.44-.22-.91-.3-1.4-.38.28-.79.56-1.22.83l-.91-1.14c.67-.4,1.29-.83,1.86-1.3-.28-2.08-.43-4.5-.44-7.26h-9.2v2.87c0,2.3-.58,4.44-1.73,6.4l-1.16-.83c1.01-1.71,1.52-3.56,1.52-5.57v-4.13h1.37ZM78,22.2c.48-1.24.83-2.52,1.05-3.84l1.24.19c-.19,1.36-.52,2.66-.99,3.92l-1.29-.27ZM81.08,9.77h6.98v1.2h-6.98v-1.2ZM81.08,21.08v-2.99h1.37v2.89c0,.34.17.5.51.5h2.28c.42,0,.63-.21.63-.62v-1.4l1.25.35v1.26c0,1.15-.52,1.73-1.56,1.73h-2.93c-1.04,0-1.56-.58-1.56-1.73ZM82.69,12.23h4.89v4.15h-6.14v-4.15h1.25ZM86.32,13.4h-3.63v1.82h3.63v-1.82ZM82.94,17.45l1.03-.66c.65.67,1.2,1.35,1.67,2.04l-1.1.66c-.41-.66-.94-1.34-1.6-2.04ZM87.41,18.44l1.2-.27c.56,1.27,1,2.49,1.31,3.67l-1.29.25c-.24-1.14-.65-2.35-1.22-3.65ZM91.48,5.65l.95-.58c.53.48.98.94,1.35,1.4l-1.03.64c-.28-.41-.7-.9-1.27-1.45Z" fill="currentColor" stroke-width="0"/><path d="M100.01,23.08l-.4-1.22c2.33-.14,4.58-.45,6.73-.91l.57,1.07c-2.21.53-4.51.89-6.9,1.07ZM114.08,13.3h-11.31v-2h-3.06v-1.07h3.06v-1.92h11.31v1.92h3.08v1.07h-3.08v2ZM115.26,7.42h-13.69v1.88h-1.39v-3.01h7.49c-.06-.41-.17-.85-.3-1.32l1.39-.1c.14.49.24.96.3,1.42h7.59v3.07h-1.39v-1.94ZM103.28,14.09h11.71v6.65h-13.1v-6.65h1.39ZM103.28,16.03h10.33v-.97h-10.33v.97ZM103.28,17.91h10.33v-.97h-10.33v.97ZM113.61,18.83h-10.33v.95h10.33v-.95ZM107.83,10.23v-.95h-3.69v.95h3.69ZM107.83,12.33v-1.03h-3.69v1.03h3.69ZM109.14,9.28v.95h3.57v-.95h-3.57ZM109.14,11.3v1.03h3.57v-1.03h-3.57ZM110.05,22.03l.61-.95c2,.15,4.24.46,6.71.91l-.61,1.2c-2.29-.52-4.53-.91-6.71-1.16Z" fill="currentColor" stroke-width="0"/><path d="M123.25,17.33c-.11,1.77-.27,3.53-.46,5.26l-.82-.08c.21-2.07.39-3.81.51-5.22l.76.04ZM122.7,14.75V5.83h6.39v1.18h-2.21v1.84h1.92v1.14h-1.92v1.77h1.92v1.14h-1.92v1.84h2.24v3.41c0,1.45-.04,2.45-.11,3.01-.06.62-.28,1.07-.65,1.36-.34.28-.94.43-1.79.43h-1.1l-.34-1.36h1.33c.48,0,.82-.09,1.03-.27.19-.15.31-.45.36-.87.05-.45.08-1.29.08-2.5v-2.02h-5.23v-1.18ZM124.43,17.22c.1,1.59.18,3.18.23,4.75l-.74.04c-.05-1.87-.11-3.45-.17-4.73l.69-.06ZM125.7,8.85v-1.84h-1.77v1.84h1.77ZM125.7,10h-1.77v1.77h1.77v-1.77ZM123.93,12.91v1.84h1.77v-1.84h-1.77ZM125.74,17.02c.16,1.22.32,2.42.46,3.63l-.74.08c-.14-1.42-.27-2.62-.38-3.59l.67-.12ZM127.03,16.87c.22.98.41,1.97.59,2.95l-.67.12c-.18-1.15-.34-2.12-.49-2.91l.57-.16ZM132.39,19.12c.63.5,1.21,1.05,1.73,1.65l-.87,1.01c-.39-.54-.82-1.05-1.27-1.53-.47,1.02-1.16,1.97-2.07,2.85l-1.03-.87c1.51-1.33,2.4-2.9,2.68-4.71l1.12.27c-.05.47-.15.91-.29,1.34ZM137.49,10.66h-5.95v-1.03c-.52.4-1.06.77-1.63,1.11l-.91-1.11c2.23-1.2,4.01-2.79,5.34-4.77l1.31.41c-.14.21-.29.41-.44.62,1.47,1.44,3.08,2.6,4.83,3.49l-.82,1.2c-.6-.34-1.17-.7-1.73-1.11v1.18ZM133.91,12.19v5.12h-3.9v-5.12h3.9ZM131.12,13.45v2.6h1.69v-2.6h-1.69ZM131.82,9.42h5.59c-1.07-.75-2.05-1.6-2.95-2.56-.8.94-1.68,1.8-2.64,2.56ZM137.22,19.39c1,.75,1.92,1.6,2.76,2.54l-.89,1.05c-.7-.91-1.47-1.74-2.32-2.5-.48.96-1.16,1.85-2.03,2.68l-1.01-.87c1.53-1.35,2.45-2.94,2.76-4.77l1.1.29c-.08.54-.2,1.07-.36,1.59ZM138.99,12.19v5.12h-3.86v-5.12h3.86ZM136.23,13.45v2.6h1.65v-2.6h-1.65Z" fill="currentColor" stroke-width="0"/><path d="M147.6,10.04h11.9v1.34h-6.96c-1.2,1.07-2.3,1.95-3.29,2.62,2.52-.1,5.31-.19,8.37-.27-.47-.44-.99-.89-1.56-1.36l1.03-.74c1.61,1.28,2.98,2.54,4.11,3.76l-1.16.83c-.33-.41-.72-.85-1.16-1.3-1.62.03-3.19.06-4.7.1v2.35h6.96v1.3h-6.96v2.23h7.95v1.4h-17.21v-1.4h7.83v-2.23h-6.81v-1.3h6.81v-2.29c-2.02.08-3.93.18-5.74.31l-.27-1.3c.68-.25,1.48-.73,2.4-1.45.52-.41,1.02-.83,1.5-1.26h-3.04v-1.34ZM160.21,8.41h-13.44v2.68h-1.41v-4.05h7.49c-.1-.56-.24-1.14-.42-1.77l1.41-.12c.15.65.28,1.27.38,1.88h7.4v4.05h-1.41v-2.68Z" fill="currentColor" stroke-width="0"/><path d="M56.02,32.13h1.88l3.7,5.97h.02v-5.97h1.42v7.97h-1.8l-3.78-6.16h-.02v6.16h-1.42v-7.97Z" fill="currentColor" stroke-width="0"/><path d="M73.01,37.17c0,.48-.08.91-.25,1.3-.17.39-.39.71-.68.99-.29.27-.62.48-1.01.62s-.81.22-1.27.22-.88-.07-1.27-.22c-.39-.15-.73-.35-1.02-.62-.29-.27-.51-.6-.68-.99-.16-.39-.24-.82-.24-1.3v-5.04h1.42v4.99c0,.23.03.46.09.69.06.23.16.43.3.61.14.18.32.33.55.44.23.11.51.17.85.17s.62-.06.85-.17c.23-.11.41-.26.55-.44.14-.18.24-.38.3-.61.06-.23.09-.46.09-.69v-4.99h1.42v5.04Z" fill="currentColor" stroke-width="0"/><path d="M76.56,32.13h2.22l2.07,5.66h.03l2.05-5.66h2.23v7.97h-1.41v-6.41h-.02l-2.42,6.41h-.99l-2.39-6.41h-.02v6.41h-1.35v-7.97Z" fill="currentColor" stroke-width="0"/><path d="M88.77,32.13h5.28v1.24h-3.86v2.03h3.66v1.19h-3.66v2.25h4.06v1.26h-5.48v-7.97Z" fill="currentColor" stroke-width="0"/><path d="M97.5,32.13h2.77c.38,0,.74.04,1.09.12.35.08.67.21.94.39.27.18.49.42.66.71.16.29.25.65.25,1.07,0,.58-.16,1.05-.49,1.41-.33.36-.77.61-1.33.74l2.13,3.54h-1.71l-1.85-3.38h-1.04v3.38h-1.42v-7.97ZM100.08,35.56c.2,0,.41-.01.61-.04.2-.03.38-.09.55-.17.16-.08.29-.2.4-.35.11-.15.16-.35.16-.59,0-.22-.05-.4-.15-.53s-.22-.25-.37-.33c-.15-.08-.32-.14-.51-.17-.19-.03-.38-.04-.56-.04h-1.28v2.24h1.16Z" fill="currentColor" stroke-width="0"/><path d="M108.94,32.13h1.23l3.43,7.97h-1.62l-.74-1.82h-3.46l-.72,1.82h-1.59l3.47-7.97ZM110.74,37.06l-1.23-3.24-1.25,3.24h2.48Z" fill="currentColor" stroke-width="0"/><path d="M121.79,33.99c-.21-.29-.48-.49-.82-.62-.34-.13-.67-.2-.99-.2-.41,0-.79.07-1.13.22-.34.15-.63.36-.87.62-.24.26-.43.57-.56.92-.13.35-.2.74-.2,1.15,0,.44.06.83.19,1.19.13.36.31.67.55.93.24.26.52.46.85.6.33.14.7.21,1.11.21s.81-.08,1.14-.25c.33-.17.6-.39.8-.67l1.14.8c-.35.44-.78.79-1.29,1.03-.51.24-1.11.37-1.79.37-.62,0-1.19-.1-1.72-.31-.52-.21-.97-.5-1.35-.87-.37-.37-.67-.81-.88-1.33-.21-.51-.31-1.08-.31-1.71s.11-1.21.33-1.73c.22-.51.53-.95.91-1.31.39-.36.84-.64,1.37-.83.53-.19,1.1-.29,1.71-.29.25,0,.52.02.8.07.28.05.54.12.8.23.26.1.5.23.72.38s.42.33.57.54l-1.08.86Z" fill="currentColor" stroke-width="0"/><path d="M127.52,36.64l-2.99-4.51h1.73l2,3.36,2.03-3.36h1.64l-2.99,4.51v3.46h-1.42v-3.46Z" fill="currentColor" stroke-width="0"/><path d="M138.86,32.13h1.42v6.71h3.39v1.26h-4.81v-7.97Z" fill="currentColor" stroke-width="0"/><path d="M148.97,32.13h1.23l3.43,7.97h-1.62l-.74-1.82h-3.46l-.72,1.82h-1.59l3.47-7.97ZM150.77,37.06l-1.23-3.24-1.25,3.24h2.48Z" fill="currentColor" stroke-width="0"/><path d="M156.28,32.13h3.11c.3,0,.6.04.89.11.29.07.55.19.78.35.23.16.41.37.56.62.14.26.21.56.21.92,0,.45-.13.82-.38,1.11-.25.29-.59.5-1,.63v.02c.5.07.91.26,1.24.59s.48.75.48,1.29c0,.44-.09.8-.26,1.1-.17.3-.4.53-.68.71-.28.18-.6.31-.97.39-.36.08-.73.12-1.11.12h-2.87v-7.97ZM157.7,35.37h1.26c.47,0,.83-.09,1.08-.28.25-.19.37-.45.37-.8s-.13-.62-.38-.77c-.26-.15-.65-.23-1.19-.23h-1.14v2.07ZM157.7,38.9h1.27c.18,0,.38-.01.59-.04.21-.03.4-.08.58-.16.18-.08.32-.2.44-.36.12-.16.17-.37.17-.63,0-.42-.14-.71-.43-.88-.29-.17-.72-.25-1.29-.25h-1.33v2.32Z" fill="currentColor" stroke-width="0"/></g></symbol></svg>
+
+<div class="deck"><section data-sid="s01" class="slide r2-cover nx-bare" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">01</span><span class="page-label__bar"></span><span>封面</span></div>
+<img class="r2-cover__kv anim-fade" src="assets/kv-2027.jpg" alt="2027 AI數感盃主視覺：人機共創 數寫新章">
+  <div class="r2-cover__info anim-up" style="--anim-delay:.4s">
+    <b>2027 AI數感盃 出題體驗課</b>
+    <span>生活裡的數學題｜數感實驗室</span>
+  </div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>兩堂各 40 分。第一堂：開場 5／漫畫＋出題四步 15／自己的情境 10／登入＋和 πmi 聊 10。第二堂：四種卡關 7／寫題目＋自己解 20／收尾＋投稿＋收機 13。<br><b>可以這樣說</b>「今天我們要來做一件平常很少做的事：自己出數學題。」<br><b>參考</b>學習單先發下去，提醒前半段（漫畫）全程用說的，先不用寫。</div></aside>
+</section>
+
+<section data-sid="parent" data-mode="workshop" data-topic="parent" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">02</span><span class="page-label__bar"></span><span>家長請先看</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">家長請先幫孩子登入帳號<small>大約 3 分鐘，登入好就可以去參加家長講座</small></div>
+<div class="x8-parent">
+  <figure class="x8-parent__qr anim-fade"><img alt="創作與投稿專區 QR code"><figcaption>用手機或平板掃描</figcaption></figure>
+  <div class="x8-parent__right">
+    <ol class="x8-steps anim-up" style="--anim-delay:.2s">
+      <li><b>掃左邊的 QR code</b>進入「創作與投稿專區」</li>
+      <li><b>個人報名 → 按「登入」</b>用<em>家長的 Gmail</em>或<em>孩子學校的 Google 帳號</em>登入</li>
+      <li><b>看到「和 πmi 一起創意出題」</b>就完成了，把裝置交給孩子</li>
+    </ol>
+    <div class="x7-warn x8-parent__warn anim-up" style="--anim-delay:.4s"><b>兩個孩子（含）以上一起參加？</b>請先來找老師</div>
+  </div>
+</div>
+</div>
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b>開場先放這頁，家長還在教室時請他們完成登入再離場。<br>一律以個人報名為主：用家長自己的 Gmail，或孩子學校發的 Google 帳號都可以。<br>兩個孩子（含）以上的家庭請到前面找老師個別處理（團體報名）。<br>確認每台裝置都停在個人頁（看得到「和 πmi 一起創意出題」），再讓家長離開。</div></aside>
+</section>
+
+<section data-sid="intro" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">02</span><span class="page-label__bar"></span><span>講師介紹</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">講師介紹</div>
+<div class="st-intro anim-up" style="--anim-delay:.15s" data-session>
+  <img class="st-intro__photo" data-session alt="講師照片" hidden>
+  <div class="st-intro__text"><div class="st-intro__kicker">今天陪大家一起出題的是</div><div class="st-intro__name" data-session></div><div class="st-intro__title" data-session></div><ul class="st-intro__bio" data-session></ul></div>
+</div>
+<img class="st-mascot st-mascot--sm st-intro__mascot anim-fade" style="--anim-delay:.4s" data-lazysrc="assets/pimi-official-teal-pointer.png" alt="">
+</div>
+</section>
+
+<section data-sid="s02" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">02</span><span class="page-label__bar"></span><span>開場</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">先看一題課本裡的應用題</div>
+<div class="st-body">
+  <div class="q-paper anim-up"><small>數學練習　應用問題</small>工廠把零件裝箱，<br>每箱有 24 個零件，一共裝了 6 箱。<br>總共有多少個零件？</div>
+  <div class="q-ask anim-fade" style="--anim-delay:.5s">你的答案是？</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>第一堂 0–5 分（開場 4 頁合用）。先讓學生很快算出來，再問「想不想知道這個答案」。<br><b>可以這樣說</b>「先來一題暖身，很快算一下：答案是多少？」（144）<br>「好，算出來了。那我問你：你會想知道這個答案嗎？」（讓一兩位學生自由說）<br><b>參考</b>24 × 6 ＝ 144。</div></aside>
+</section>
+
+<section data-sid="s03" class="slide probe-breather" style="background:#17293A;">
+<div class="page-label"><span class="page-label__num">03</span><span class="page-label__bar"></span><span>開場</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame" style="justify-content:center;align-items:center;text-align:center;">
+<div class="st-big anim-up">「我家又沒工廠，<br>算這個幹嘛？」</div><div class="st-big-sub anim-fade" style="--anim-delay:.3s">課本的題目，是別人幫你出、讓你練習計算的</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>用學生的口吻念出來；不貶低課本，課本題本來就是別人幫你出、用來練計算的。<br><b>可以這樣說</b>「有沒有人心裡想：我家又沒有工廠，算這個幹嘛？」（學生通常會笑）<br>「這很正常。課本的題目是別人幫你出的，目的是讓你練習計算，所以不一定跟你的生活有關。」</div></aside>
+</section>
+
+<section data-sid="s04" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">04</span><span class="page-label__bar"></span><span>開場</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">老師先示範：我在教室看到的一件事</div>
+<div class="st-2col" style="grid-template-columns:calc(30*var(--u)) minmax(0,1fr);">
+  <figure class="st-fig anim-fade"><img data-lazysrc="assets/pencilbox-2.jpg" alt="桌上兩個筆芯盒，一個黏了五個十元硬幣，一個黏了一元硬幣" style="max-height:calc(30*var(--u));"><figcaption>示意圖為 AI 生成</figcaption></figure>
+  <div class="stepclick" data-n="3" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+    <div class="q-anchor">
+      <div class="q-row stepitem" style="grid-template-columns:calc(10*var(--u)) minmax(0,1fr);"><b>我注意到</b><span>同學玩筆芯盒對撞，<br>把硬幣黏在盒子上加重</span></div>
+      <div class="q-row stepitem" style="grid-template-columns:calc(10*var(--u)) minmax(0,1fr);"><b>我好奇</b><span>要黏幾個硬幣，<br>才會比對手重？</span></div>
+      <div class="q-row q-row--q stepitem" style="grid-template-columns:calc(10*var(--u)) minmax(0,1fr);"><b>變成題目</b><span style="font-size:calc(2*var(--u));">對手的盒子 10 公克，黏了 5 個十元（每個 7.5 公克）。我的盒子 8 公克，要黏幾個一元（每個 3.8 公克），才會比對手重？</span></div>
+    </div>
+    <div class="x7-hint">點一下，看下一步</div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>老師自己講，約 1 分鐘，學生不用回答。示範「我注意到 → 我好奇 → 變成題目」三步，和收尾的三句習慣首尾呼應。<br><b>可以這樣說</b>「老師先說一件我在教室看到的事。我注意到同學在玩筆芯盒對撞，他們會把硬幣黏在盒子上加重。」（點）<br>「我就好奇：到底要黏幾個硬幣，才會比對手重？」（點）<br>「把數字補上，這就變成一道數學題了。」（點）<br>「我還好奇：想加重，黏十元還是一元比較划算？這又是另一題。」<br><b>參考</b>對手 10＋7.5×5＝47.5 公克；我 8＋3.8×11＝49.8 公克，至少要 11 個一元。十元每公克約 1.3 元、一元每公克約 0.26 元。</div></aside>
+</section>
+
+<section data-sid="s05" class="slide probe-breather" style="background:#17293A;">
+<div class="page-label"><span class="page-label__num">05</span><span class="page-label__bar"></span><span>開場</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame" style="justify-content:center;align-items:center;text-align:center;">
+<div class="st-big anim-up">今天，換你當出題的人<br>出一題<em>你真的想知道</em>的</div><div class="st-big-sub anim-fade" style="--anim-delay:.3s">題目從你自己的生活來</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>收在「今天換你出你真的想知道的題」。<br><b>可以這樣說</b>「今天換你們當出題的人。你出的題目，要從你自己的生活來，而且是你真的想知道答案的事。」</div></aside>
+</section>
+
+<section data-sid="s06" class="slide probe-breather chap nx-no-br" style="background:#17293A;">
+<img data-lazysrc="assets/ch1-draft-paper.jpg" alt="" class="chap__img anim-fade"><div class="chap__scrim"></div><div class="aicap aicap--onphoto">示意圖為 AI 生成</div>
+<div class="page-label"><span class="page-label__num">06</span><span class="page-label__bar"></span><span>第 1 堂</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="chap__head">
+      <div class="chap__num nx-num anim-drop">1</div>
+      <div class="chap__rule"></div>
+      <div class="chap__title">生活出題</div>
+    </div>
+    <div class="chap__sub">從你想知道的事開始</div>
+    <div class="chap__secs"><div class="chap__sec chap__sec--now"><b>1-1</b>漫畫故事</div><div class="chap__sec"><b>1-2</b>出題四步</div><div class="chap__sec"><b>1-3</b>和 πmi 一起想</div></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>第一堂 5–20 分：漫畫故事 → 出題四步 → 步驟 1–4，共 15 分。<br><b>可以這樣說</b>「出題之前，我們先一起練習一次。來看一個大家都很熟的場景。」</div></aside>
+</section>
+
+<section data-sid="s07" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">07</span><span class="page-label__bar"></span><span>漫畫練習</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<figure class="q-comic anim-fade"><img data-lazysrc="assets/comic-1.jpg" alt="漫畫第 1 格：三樓的教室"><figcaption><span>1 / 4</span>三樓的教室<small>示意圖為 AI 生成</small></figcaption></figure>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>漫畫 4 頁約 3 分鐘，只把故事帶過，讓學生看懂發生什麼事。<b>這裡先不問「看到哪些資訊」</b>，留到步驟 1。<br><b>可以這樣說</b>「下課鐘響了，這是我們的教室，在三樓。」</div></aside>
+</section>
+
+<section data-sid="s08" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">08</span><span class="page-label__bar"></span><span>漫畫練習</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<figure class="q-comic anim-fade"><img data-lazysrc="assets/comic-2.jpg" alt="漫畫第 2 格：走廊"><figcaption><span>2 / 4</span>走廊<small>示意圖為 AI 生成</small></figcaption></figure>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>帶過故事就好。<br><b>可以這樣說</b>「大家衝出教室，要去合作社。」</div></aside>
+</section>
+
+<section data-sid="s09" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">09</span><span class="page-label__bar"></span><span>漫畫練習</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<figure class="q-comic anim-fade"><img data-lazysrc="assets/comic-3.jpg" alt="漫畫第 3 格：合作社"><figcaption><span>3 / 4</span>合作社<small>示意圖為 AI 生成</small></figcaption></figure>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>帶過故事就好。<br><b>可以這樣說</b>「到了一樓的合作社，前面已經在排隊了。」</div></aside>
+</section>
+
+<section data-sid="s10" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">10</span><span class="page-label__bar"></span><span>漫畫練習</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<figure class="q-comic anim-fade"><img data-lazysrc="assets/comic-4.jpg" alt="漫畫第 4 格：貨架"><figcaption><span>4 / 4</span>貨架<small>示意圖為 AI 生成</small></figcaption></figure>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>帶過故事就好。這格資訊最多，步驟 1 會用到，現在先不講。<br><b>可以這樣說</b>「終於輪到我們，貨架上有好多東西。好，故事就是這樣。」<br><b>參考</b>小包餅乾 30 元、大包 45 元；小杯飲料 300 mL 20 元、大杯 500 mL 30 元；下面架上剩 3 包。</div></aside>
+</section>
+
+<section data-sid="s11" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">11</span><span class="page-label__bar"></span><span>出題四步</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">出一道題，有四步</div>
+<div class="st-body">
+<div class="q-four anim-up">
+  <div class="q-four__s"><span class="q-four__n">1</span><span class="q-four__t">畫面</span><span class="q-four__b">寫一句情境，<br>把看到的資訊列出來</span></div>
+  <div class="q-four__s"><span class="q-four__n">2</span><span class="q-four__t">問題</span><span class="q-four__b">寫下你想知道的事</span></div>
+  <div class="q-four__s"><span class="q-four__n">3</span><span class="q-four__t">定錨</span><span class="q-four__b">補上算得出答案<br>需要的數字</span></div>
+  <div class="q-four__s q-four__s--opt"><span class="q-four__n">4</span><span class="q-four__t">升級<span class="q-tag">選做</span></span><span class="q-four__b">讓題目<br>更有意思</span></div>
+</div>
+<div class="q-take anim-fade" style="--anim-delay:.4s">用剛剛的漫畫，大家一起走一次</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>先看整體，不細講。之後每一步都是<b>學生先說、老師再點出示範</b>。<br><b>可以這樣說</b>「出一道題有四步：先把畫面寫下來，再想你想知道什麼，接著補上算得出答案的數字，最後一步選做，讓題目升級。我們就用剛剛的漫畫，一步一步走一次。」</div></aside>
+</section>
+
+<section data-sid="s12" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">12</span><span class="page-label__bar"></span><span>步驟 1 畫面</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up"><span class="q-step-k">步驟 1</span>畫面：一句情境＋列出資訊</div>
+<div class="q-scene q-scene--ask">
+  <div class="q-scene__l anim-fade">
+    <img data-lazysrc="assets/comic-all.jpg" alt="四格漫畫合看：從三樓教室到合作社買點心">
+    <div class="q-chips"><span class="q-chips__k">想不到時可以找：</span><span>幾個</span><span>多久</span><span>多少錢</span><span>多大</span><span>什麼規則</span></div>
+  </div>
+  <div class="stepclick q-reveal" data-n="2" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+    <div class="q-ask">這個故事在講什麼？用一句話說說看</div>
+    <div class="st-say q-r1"><span class="st-say__k">一句情境</span>下課時，我從三樓教室走到一樓的合作社買點心。</div>
+    <div class="q-ask q-r1">畫面上看得到哪些資訊？<span class="q-legend q-r2"><span><i class="q-mk">✓</i>我知道</span><span><i class="q-mk q-mk--q">？</i>我不確定</span></span></div>
+    <div class="q-r2">
+      <div class="q-info">
+        <div class="q-info__i"><i class="q-mk">✓</i>教室在 3 樓，合作社在 1 樓</div>
+        <div class="q-info__i"><i class="q-mk">✓</i>下課 10 分鐘</div>
+        <div class="q-info__i"><i class="q-mk">✓</i>排隊 7 個人，店員 1 個</div>
+        <div class="q-info__i"><i class="q-mk">✓</i>小包餅乾 30 元，大包 45 元</div>
+        <div class="q-info__i"><i class="q-mk">✓</i>小杯飲料 300 mL 20 元</div>
+        <div class="q-info__i"><i class="q-mk">✓</i>大杯飲料 500 mL 30 元</div>
+        <div class="q-info__i q-info__i--q"><i class="q-mk">？</i>一包餅乾有幾片</div>
+        <div class="q-info__i q-info__i--q"><i class="q-mk">？</i>走一層樓要多久</div>
+      </div>
+    </div>
+    <div class="x7-hint">先請同學說，再點一下看老師的</div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>兩個互動點，都是學生先說，老師再點出示範。不確定的打 ？，現在不用查，之後和 πmi 一起設定（就是步驟 3 的定錨）。<br><b>可以這樣說</b>「剛剛的故事，誰能用一句話說說它在講什麼？誰、在哪裡、做什麼。」（請一兩位）→ 點<br>「老師是這樣寫的。那畫面上，你看得到哪些資訊？越多越好。」（說不出來就指左下的提示詞：有幾個？多久？多少錢？）→ 點<br>「這是老師列的。有沒有你們說到、老師沒寫到的？」「知道的打勾；像一包有幾片，看不出來，就打問號，不用查。」</div></aside>
+</section>
+
+<section data-sid="s13" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">13</span><span class="page-label__bar"></span><span>步驟 2 問題</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up"><span class="q-step-k">步驟 2</span>問題：看完這個故事，你想知道什麼？<small>先想 30 秒，再說說看</small></div>
+<div class="st-body">
+<div class="stepclick q-reveal" data-n="2" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+<div class="q-routes">
+  <div class="q-route q-r1"><div class="q-route__k">有好奇 → 直接寫</div><div class="q-route__q">大包餅乾<br>比較划算嗎？</div></div>
+  <div class="q-route q-r2"><div class="q-route__k">想不到 → 改一個條件</div>
+    <div class="q-frame">如果＿＿不是＿＿，而是＿＿，那＿＿會怎樣？</div>
+    <div class="q-route__q">如果<span class="q-u">買點心的</span>不是<span class="q-u">我一個人</span>，而是<span class="q-u">全班 28 個人</span>，那<span class="q-u">下課 10 分鐘夠買完嗎</span>？</div></div>
+</div>
+<div class="q-take q-r2">改條件，要改到讓事情<b>來不及、不夠、要做選擇</b>，不只是換數字</div>
+<div class="q-you q-r2" style="text-align:center;">改一個和老師不一樣的條件</div>
+<div class="x7-hint">先請同學說，再點一下看老師的</div>
+</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>兩個互動點。學生直接說出的好奇最好；想不到的，用「改一個條件」。改的條件要讓事情來不及、不夠、要做選擇，不只是換數字。<br><b>可以這樣說</b>「看完這個故事，你想知道什麼？想 30 秒。」（請兩三位說）→ 點<br>「老師好奇的是：大包餅乾比較划算嗎？」<br>「如果什麼都不好奇、想不到呢？教你一招：挑一個條件，問如果不是這樣呢？」→ 點<br>「如果買點心的不是我一個人，而是全班 28 個人，下課 10 分鐘夠買完嗎？換你，改一個和老師不一樣的條件。」<br><b>參考</b>學生可能說：如果只帶 50 元？如果合作社只剩 3 包？只把 30 元改成 40 元，題目其實沒變，要追問「這樣會發生什麼事？」</div></aside>
+</section>
+
+<section data-sid="s14" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">14</span><span class="page-label__bar"></span><span>步驟 3 定錨</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up"><span class="q-step-k">步驟 3</span>定錨：補上算得出答案的數字<small>想回答「大包餅乾比較划算嗎？」，需要知道什麼？</small></div>
+<div class="st-body">
+<div class="stepclick" data-n="3" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+  <div class="q-anchor">
+    <div class="q-row stepitem"><b>價錢</b><span><i class="q-mk" style="display:inline-flex;vertical-align:middle;margin-right:.4em;">✓</i>小包 30 元、大包 45 元（清單裡就有）</span></div>
+    <div class="q-row q-row--q stepitem"><b>片數</b><span><i class="q-mk" style="display:inline-flex;vertical-align:middle;margin-right:.4em;background:var(--nx-azure);color:#0B2E3E;">？</i>不確定 → 和 πmi 一起設定：<em>小包 10 片、大包 18 片</em></span></div>
+    <div class="q-calc stepitem">小包：30 ÷ 10 ＝ 1 片 <b>3 元</b>　　大包：45 ÷ 18 ＝ 1 片 <b>2.5 元</b><br>→ 大包比較划算</div>
+  </div>
+  <div class="x7-hint">點一下，補一個錨</div>
+</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>「錨」＝把答案固定住的數字。清單上打 ✓ 的直接用；打 ？ 的不用硬想，和 πmi 一起設定合理的數字，題目寫「假設」。<br><b>可以這樣說</b>「想回答大包比較划算嗎，需要知道什麼？」（學生說價錢、片數）→ 點<br>「價錢清單裡就有。」→ 點<br>「片數我們不確定，可以和 πmi 討論一個合理的數字，像小包 10 片、大包 18 片。」→ 點<br>「有了這兩個數字，答案就算得出來了。這些數字就像船錨，把答案固定住。」<br><b>參考</b>小包 30÷10＝每片 3 元；大包 45÷18＝每片 2.5 元，大包划算。片數是示範用的假設。</div></aside>
+</section>
+
+<section data-sid="s15" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">15</span><span class="page-label__bar"></span><span>步驟 4 升級</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up"><span class="q-step-k">步驟 4</span>升級（選做）：讓題目更有意思<small>先自己想，想不到再請 πmi 幫忙</small></div>
+<div class="st-body">
+<div class="st-cards anim-up" style="--n:4;">
+  <div class="st-card"><div class="st-card__t">加限制</div><div class="st-card__b">只帶 50 元，餅乾和飲料各買一樣，可以怎麼買？</div></div>
+  <div class="st-card"><div class="st-card__t">加選擇</div><div class="st-card__b">四個人分，買 2 包大包，還是 3 包小包？</div></div>
+  <div class="st-card"><div class="st-card__t">反過來問</div><div class="st-card__b">大包至少要有幾片，才比小包划算？</div></div>
+  <div class="st-card"><div class="st-card__t">比一比</div><div class="st-card__b">大杯和小杯飲料，哪一種比較划算？</div></div>
+</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>選做，給已經有完整題目的人。四種方法舉例，讓學生知道「還可以這樣變」就好，不用解。<br><b>可以這樣說</b>「題目寫完整以後，還可以讓它升級。像是加一個限制、多一個選擇、反過來問、或是比一比。等一下寫完題目的人，可以先自己試，想不到再請 πmi 幫忙。」<br><b>參考</b>加限制：小包餅乾 30＋小杯飲料 20＝50 元。加選擇：2 包大包 90 元 36 片、3 包小包 90 元 30 片，大包多 6 片。反過來問：每片要比 3 元便宜，至少 16 片。比一比：每 100 mL 小杯約 6.7 元、大杯 6 元，大杯划算。</div></aside>
+</section>
+
+<section data-sid="s16" class="slide probe-breather" style="background:#17293A;">
+<div class="page-label"><span class="page-label__num">16</span><span class="page-label__bar"></span><span>自己的情境</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame" style="justify-content:center;align-items:center;text-align:center;">
+<div class="st-big anim-up">換你了<br>用<em>你自己的生活</em>出一題</div><div class="st-big-sub anim-fade" style="--anim-delay:.3s">上學路上、吃的、玩的、比賽、搭車、假日去的地方⋯⋯</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>第一堂 20–30 分（自己的情境 10 分）。漫畫只是練習，正式的題目一定要從自己熟悉的生活出。<br><b>可以這樣說</b>「漫畫是我們一起練習的。現在換你，用你自己的生活出一題：上學路上、吃的、玩的、比賽、搭車、假日去的地方都可以。你真的知道、也真的好奇的事，題目才會好看。」</div></aside>
+</section>
+
+<section data-sid="s17" class="slide" style="background:#FFFFFF;">
+<div class="x7-ctimer" onclick="event.stopPropagation();">
+  <button class="x7-ctimer__adj" data-d="-60" aria-label="減 1 分鐘">−</button>
+  <button class="r2-timer x7-ctimer__t" data-sec="600">10:00</button>
+  <button class="x7-ctimer__adj" data-d="60" aria-label="加 1 分鐘">＋</button>
+</div>
+<div class="page-label"><span class="page-label__num">17</span><span class="page-label__bar"></span><span>自己的情境</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">學習單一～三題：寫下你的題目種子</div>
+<div class="st-2col" style="grid-template-columns:minmax(0,1fr) calc(24*var(--u));">
+  <div class="st-vsteps anim-up">
+    <div class="st-vstep"><span class="st-vstep__n">一</span><span class="st-vstep__t">我的情境：寫一句話<small>誰、在哪裡、做什麼</small></span></div>
+    <div class="st-vstep"><span class="st-vstep__n">二</span><span class="st-vstep__t">資訊清單：列 5 項左右<small>知道的打 ✓，不確定的打 ？（不用查）</small></span></div>
+    <div class="st-vstep"><span class="st-vstep__n">三</span><span class="st-vstep__t">我的問題<small>有好奇直接寫；沒有就用「如果不是這樣呢？」</small></span></div>
+  </div>
+  <div class="anim-fade" style="--anim-delay:.3s">
+    <div class="q-chips" style="flex-direction:column;align-items:flex-start;"><span class="q-chips__k">想不到資訊時：</span><span>幾個</span><span>多久</span><span>多少錢</span><span>多大</span><span>什麼規則</span></div>
+  </div>
+</div>
+<div class="st-note anim-fade" style="--anim-delay:.5s;text-align:center;">現在不用算答案</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>寫學習單第一～三題。不用算答案，不確定的打 ？。老師巡視。<br><b>可以這樣說</b>「拿出學習單，寫第一到第三題。第一題用一句話寫情境；第二題列 5 項左右的資訊，知道的打勾、不確定的打問號；第三題寫你想知道的問題。現在不用算答案。」<br><b>參考</b>巡視：情境寫不出來的，問「最近有什麼讓你覺得奇怪、想知道的？」；清單太少的，指著提示詞問「有幾個？要多久？」；問題寫不出來的，帶他用「如果不是這樣呢」改一項。</div></aside>
+</section>
+
+<section data-sid="s18" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">18</span><span class="page-label__bar"></span><span>和 πmi 一起想</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">接下來，請出題高手 πmi<br>陪你一起想</div>
+<div class="st-body"><div class="q-pimi anim-up">
+  <img data-lazysrc="assets/pimi-official-teal-pointer.png" alt="數感盃角色 πmi">
+  <div class="q-pimi__t">πmi 不會直接幫你出題，它會<b>先反問你</b><br>回答它，題目才長得出來</div>
+</div></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>第一堂 30–40 分：登入＋寫第四題＋和 πmi 聊，時間很緊。登入卡住的中堂下課再處理，先登入的先開始。<br><b>可以這樣說</b>「接下來，請出題高手 πmi 陪你一起想。πmi 不會直接幫你出題，它會先反問你。你回答它，題目才長得出來。」<br><b>參考</b>2027 平台實測：丟一個好奇給 πmi，它會先反問情境細節，不會直接給題目。</div></aside>
+</section>
+
+<section data-sid="s19" class="slide probe-breather" data-mode="school" style="background:#17293A;">
+<div class="page-label"><span class="page-label__num">19</span><span class="page-label__bar"></span><span>登入</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame" style="justify-content:center;align-items:center;text-align:center;">
+<div class="st-big anim-up">留在座位上，<br>老師會將平板放於桌面</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>入校：等平板發好再往下。<br><b>可以這樣說</b>「請留在座位上，老師把平板放到你桌上，先不要動。」</div></aside>
+</section>
+
+<section data-sid="s20" class="slide probe-breather" data-mode="school" style="background:#17293A;">
+<div class="page-label"><span class="page-label__num">20</span><span class="page-label__bar"></span><span>登入</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame" style="justify-content:center;align-items:center;text-align:center;">
+<div class="st-big anim-up">記得老師給你的<em>登入編號</em></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>入校：確認每個人都知道自己的登入編號。<br><b>可以這樣說</b>「等一下登入要用老師給你的登入編號，先確認你記得自己的編號。」</div></aside>
+</section>
+
+<section data-sid="s21" class="slide" data-mode="workshop" data-notopic="parent" style="background:#FFFFFF;">
+<figure class="x7-qrmini anim-fade" style="--anim-delay:.3s" data-cap="掃這裡進<br>創作與投稿專區">
+  <img class="st-qr-img" data-session alt="創作與投稿專區 QR code" hidden>
+  <div class="st-qr-missing x7-qrmini__miss" data-session hidden>QR</div>
+  <figcaption>掃這裡進<br>創作與投稿專區</figcaption>
+</figure>
+<div class="page-label"><span class="page-label__num">21</span><span class="page-label__bar"></span><span>申請帳號</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">先請家長幫忙申請帳號<small>到數感盃官網，點右上角「創作與投稿專區」</small></div>
+<div class="st-body"><figure class="st-fig st-fig--shot anim-up"><img data-lazysrc="assets/ws_home.png" alt="數感盃官網首頁，右上角的「創作與投稿專區」" style="max-height:calc(32*var(--u));"></figure></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>工作坊：通常在家長場就講完；家長已登入的場次可以跳過申請帳號這幾頁。<br><b>可以這樣說</b>「孩子要先有數感盃的帳號。請家長到數感盃官網，點右上角的『創作與投稿專區』。」<br><b>參考</b>官網 ai-award.numeracylab.com。個人報名也可以用孩子學校發的 Google 帳號。</div></aside>
+</section>
+
+<section data-sid="s22" class="slide" data-mode="workshop" data-notopic="parent" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">22</span><span class="page-label__bar"></span><span>申請帳號</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">選擇報名方式</div>
+<div class="st-2col" style="grid-template-columns:1fr 1.1fr;">
+  <figure class="st-fig st-fig--shot anim-fade"><img data-lazysrc="assets/ws_choose.png" alt="個人報名與團體報名兩個選項" style="max-height:calc(34*var(--u));"></figure>
+  <div class="x7-ways anim-up" style="--anim-delay:.2s">
+    <div class="x7-way"><div class="x7-way__k">個人報名<span>1 位孩子</span></div>
+      <div class="x7-way__b">按「登入」，用<b>家長的 Gmail</b><br>或<b>孩子學校的 Google 帳號</b>登入。</div></div>
+    <div class="x7-way"><div class="x7-way__k">團體報名<span>2 位孩子（含）以上</span></div>
+      <div class="x7-way__b">按「繼續登入」，用家長的 Gmail 申請，<br>一次開好每個孩子的帳號。</div></div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>一位孩子＝個人報名；兩位（含）以上＝團體報名。<br><b>可以這樣說</b>「家裡只有一位孩子參加，選個人報名，按『登入』就好；有兩位以上，選團體報名，一次開好每個孩子的帳號。」</div></aside>
+</section>
+
+<section data-sid="s23" class="slide" data-mode="workshop" data-notopic="parent" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">23</span><span class="page-label__bar"></span><span>申請帳號</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">個人報名：登入後的畫面<small>按「和 πmi 一起創意出題」就可以開始</small></div>
+<div class="st-2col" style="grid-template-columns:1.25fr 1fr;">
+  <figure class="st-fig st-fig--shot anim-fade"><img data-lazysrc="assets/ws_personal_pimi.png" alt="登入後的個人頁：交件狀況、同意書、和 πmi 一起創意出題" style="max-height:calc(34*var(--u));"></figure>
+  <div class="st-card anim-up" style="--anim-delay:.2s"><div class="st-card__k">順便知道</div>
+    <div class="st-card__b">同意書也在這一頁下載、上傳。<br>交件後，請家長記得完成同意書上傳。</div></div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>個人報名登入後就是個人頁，按「和 πmi 一起創意出題」進入。旁邊的 NumNum 是新詩，今天用不到。<br><b>可以這樣說</b>「登入以後會看到這個畫面，往下找到『和 πmi 一起創意出題』。同意書也在這一頁，交件後記得上傳。」</div></aside>
+</section>
+
+<section data-sid="s24" class="slide" data-mode="workshop" data-notopic="parent" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">24</span><span class="page-label__bar"></span><span>申請帳號</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">團體報名 ①：看完使用規範<small>讀完後按「下一步」，填寫申請表</small></div>
+<div class="st-body"><figure class="st-fig st-fig--shot anim-up"><img data-lazysrc="assets/ws_rules.png" alt="團體報名的使用規範頁，右下角「下一步」" style="max-height:calc(33*var(--u));"></figure></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>團體報名用家長 Gmail 登入後，先看帳號管理與 AI 使用規範。<br><b>可以這樣說</b>「團體報名的家長，會先看到使用規範，讀完按『下一步』。」</div></aside>
+</section>
+
+<section data-sid="s25" class="slide" data-mode="workshop" data-notopic="parent" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">25</span><span class="page-label__bar"></span><span>申請帳號</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">團體報名 ②：填寫申請表</div>
+<div class="st-2col" style="grid-template-columns:1fr 1fr;">
+  <figure class="st-fig st-fig--shot anim-fade"><img data-lazysrc="assets/ws_form.png" alt="團體報名申請表" style="max-height:calc(34*var(--u));"></figure>
+  <table class="st-table x7-formtbl anim-up" style="--anim-delay:.2s">
+    <tr><th>欄位</th><th>家長這樣填</th></tr>
+    <tr><td>姓名</td><td>家長的中文全名</td></tr>
+    <tr><td>服務學校</td><td><b>孩子的學校</b></td></tr>
+    <tr><td>職稱</td><td><b>家長</b></td></tr>
+    <tr><td>班級</td><td><b>無</b></td></tr>
+    <tr><td>開通帳號數量</td><td><b>有幾個孩子要報名，就填幾個</b></td></tr>
+    <tr><td>聯絡方式</td><td>家長的電話或 Email</td></tr>
+  </table>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>申請表是給老師用的，家長照右邊填。<br><b>可以這樣說</b>「申請表請照右邊這樣填：服務學校填孩子的學校，職稱填家長，班級填無，有幾個孩子就開幾個帳號。」</div></aside>
+</section>
+
+<section data-sid="s26" class="slide" data-mode="school" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">26</span><span class="page-label__bar"></span><span>登入</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">學生帳號登入</div>
+<div class="st-body"><figure class="st-fig anim-up">
+  <img class="st-qr-img" data-session alt="本場數感盃登入 QR code" style="width:calc(26*var(--u));max-height:none;image-rendering:pixelated;" hidden>
+  <div class="st-qr-missing" data-session hidden><b>本場登入 QR 還沒設定</b><span>按 S（或右下角「場次」）<br>上傳學校老師給的 QR</span></div>
+  <figcaption class="st-qr-cap" data-session>用平板掃 QR code</figcaption></figure>
+  <div class="x7-warn anim-up" style="--anim-delay:.3s"><b>拿到的 QR code 要收好</b>回家還要用它登入，才能繼續和 πmi 出題。</div></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>入校：QR 是學校老師事先給的「創意出題」連結（場次設定上傳）。<br><b>可以這樣說</b>「用平板掃這個 QR code。這張 QR 要收好，回家還要用它登入，才能繼續和 πmi 出題。」</div></aside>
+</section>
+
+<section data-sid="s27" class="slide" data-mode="workshop" data-notopic="parent" style="background:#FFFFFF;">
+<figure class="x7-qrmini anim-fade" style="--anim-delay:.3s" data-cap="掃這裡進<br>創作與投稿專區">
+  <img class="st-qr-img" data-session alt="創作與投稿專區 QR code" hidden>
+  <div class="st-qr-missing x7-qrmini__miss" data-session hidden>QR</div>
+  <figcaption>掃這裡進<br>創作與投稿專區</figcaption>
+</figure>
+<div class="page-label"><span class="page-label__num">27</span><span class="page-label__bar"></span><span>登入</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">學生帳號登入<small>家長到「創作與投稿專區」，用報名時的 Google 帳號登入</small></div>
+<div class="st-2col" style="grid-template-columns:1fr 1.1fr;">
+  <figure class="st-fig st-fig--shot anim-fade"><img data-lazysrc="assets/ws_choose_btn.png" alt="創作與投稿專區：個人報名「登入」、團體報名「繼續登入」" style="max-height:calc(34*var(--u));"></figure>
+  <div class="x7-ways anim-up" style="--anim-delay:.2s">
+    <div class="x7-way"><div class="x7-way__k">個人報名</div>
+      <div class="x7-way__b">按「登入」→ 用報名時的帳號登入後，<br>按「和 πmi 一起創意出題」就能開始。</div></div>
+    <div class="x7-way"><div class="x7-way__k">團體報名</div>
+      <div class="x7-way__b">按「繼續登入」→ 家長登入後，<br>用下一頁的方法讓每個孩子登入自己的帳號。</div></div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>工作坊不放登入 QR：每位家長的帳號不一樣，請家長自己進「創作與投稿專區」登入。<br><b>可以這樣說</b>「請家長到創作與投稿專區，用報名時的帳號登入。個人報名按『登入』，團體報名按『繼續登入』。」</div></aside>
+</section>
+
+<section data-sid="s28" class="slide" data-mode="workshop" data-notopic="parent" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">28</span><span class="page-label__bar"></span><span>登入</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">團體報名 ③：讓孩子登入自己的帳號<small>家長登入後，在個人頁「創意出題」找到這兩個按鈕</small></div>
+<div class="st-2col" style="grid-template-columns:1.7fr 1fr;gap:calc(2.6*var(--u));">
+  <figure class="st-fig st-fig--shot anim-fade"><img data-lazysrc="assets/ws_backend27_pimi.png" alt="團體報名個人頁：創意出題的「複製連結」「QR Code」與學生編號列表（個資已遮）" style="max-height:calc(32*var(--u));"></figure>
+  <div class="x7-ways anim-up" style="--anim-delay:.2s">
+    <div class="x7-way"><div class="x7-way__k">QR Code</div>
+      <div class="x7-way__b">叫出 QR code，讓孩子用平板掃。</div></div>
+    <div class="x7-way"><div class="x7-way__k">複製連結</div>
+      <div class="x7-way__b">複製後<b>開一個新分頁</b>貼上，<br>讓孩子在新分頁登入。</div></div>
+    <div class="x7-way__note">下面的列表是每個孩子的<b>編號</b>，<br>孩子登入時要輸入（下一頁）。</div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>家長個人頁右邊那格「創意出題」才是今天要用的；按「QR Code」讓孩子掃，或「複製連結」開新分頁貼上。<br><b>可以這樣說</b>「家長登入後，在『創意出題』這格按 QR Code 讓孩子掃，或複製連結開一個新分頁。下面的編號，孩子登入時要用。」<br><b>參考</b>截圖為 2027 平台（姓名、密碼、分享碼已遮）。</div></aside>
+</section>
+
+<section data-sid="relogin" data-mode="workshop" data-topic="parent" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">00</span><span class="page-label__bar"></span><span>登入</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">畫面跳掉時自己登入回來<small>不小心關掉、被登出，照這三步做</small></div>
+<div class="x8-parent">
+  <figure class="x8-parent__qr anim-fade"><img alt="創作與投稿專區 QR code"><figcaption>用爸媽的手機或平板掃</figcaption></figure>
+  <div class="x8-parent__right">
+    <ol class="x8-steps anim-up" style="--anim-delay:.2s">
+      <li><b>掃左邊的 QR code</b>進入「創作與投稿專區」</li>
+      <li><b>個人報名 → 按「登入」</b>選<em>爸爸或媽媽的帳號</em></li>
+      <li><b>按「和 πmi 一起創意出題」</b>回到剛剛的對話繼續寫</li>
+    </ol>
+    <div class="x7-warn x8-parent__warn anim-up" style="--anim-delay:.4s"><b>還是進不去？</b>舉手找老師，不要自己換帳號</div>
+  </div>
+</div>
+</div>
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b>這場家長已經幫孩子登入好、離開教室了，所以不講申請帳號。<br>提醒孩子：如果畫面跳掉、被登出，掃這頁的 QR，按個人報名的「登入」，選爸媽剛剛登入的那個 Google 帳號就能回來。<br>選帳號時如果跳出要輸入密碼，請孩子舉手，不要亂試其他帳號。<br>建議上課中遇到時就切回這頁。</div></aside>
+</section>
+
+<section data-sid="s29" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">29</span><span class="page-label__bar"></span><span>登入</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">使用說明 ①<small>請透過連結進到該畫面，編號為<span class="x7-m-school">老師</span><span class="x7-m-workshop">家長</span>給你的編號。</small></div>
+<div class="st-body"><figure class="st-fig st-fig--shot anim-up">
+  <img data-lazysrc="assets/numnum27_login_id.png" alt="登入畫面：請輸入帳號編號"></figure></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>帳號編號依學校規則，通常以座號為主。<br><b>可以這樣說</b>「進到這個畫面，輸入你的編號。例如帳號是 50211，打 11 就好。」</div></aside>
+</section>
+
+<section data-sid="s30" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">30</span><span class="page-label__bar"></span><span>登入</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">使用說明 ②<small><span class="x7-m-school">請自行填寫完整姓名以及設定密碼。</span><span class="x7-m-workshop">孩子填寫完整的姓名和密碼。</span></small></div>
+<div class="st-2col st-2col--wideL">
+  <figure class="st-fig st-fig--shot anim-fade"><img data-lazysrc="assets/numnum27_login_pw.png" alt="登入畫面：輸入名字並設定密碼"></figure>
+  <div class="st-card anim-up" style="--anim-delay:.2s"><div class="st-card__k">貼心提醒</div>
+    <div class="st-card__b">密碼<b style="color:var(--alert)">無法提供修改</b>，請設定 3～4 位數字。<small>例：座號重複或生日</small></div></div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>密碼不能改，一定要記得。<br><b>可以這樣說</b>「接著填完整的姓名，設定密碼。密碼不能改，請設 3 到 4 位數字，像座號重複或生日，自己記得住的。」</div></aside>
+</section>
+
+<section data-sid="s31" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">31</span><span class="page-label__bar"></span><span>跟 πmi 說</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">學習單第四題：寫下要跟 πmi 說的話</div>
+<div class="st-body">
+<div class="q-say anim-up">
+  <div class="q-say__l">我是<span class="q-blank" style="min-width:2em;"></span>年級。</div>
+  <div class="q-say__l">我的情境是<span class="q-blank"></span>。</div>
+  <div class="q-say__l">我想知道<span class="q-blank"></span>？</div>
+  <div class="q-say__l">我不確定<span class="q-blank"></span>，請陪我一起想。</div>
+</div>
+<div class="st-note anim-fade" style="--anim-delay:.4s;text-align:center;margin-top:calc(1.6*var(--u));">照第一～三題填，等一下照著打就好</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>寫學習單第四題，約 2 分鐘。四句都從前面寫好的內容來：情境＝第一題、我想知道＝第三題、我不確定＝清單上打 ？ 的。<br><b>可以這樣說</b>「先不要急著打字。拿出學習單第四題，照這四句填好：我是幾年級、我的情境、我想知道什麼、我不確定什麼。都是從你前面寫的抄過來，填好以後上機照著打就好。」</div></aside>
+</section>
+
+<section data-sid="s32" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">32</span><span class="page-label__bar"></span><span>跟 πmi 說</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">示範：用漫畫的例子跟 πmi 說</div>
+<div class="st-2col" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);">
+  <div class="q-demo anim-up"><span class="q-demo__k">我打給 πmi 的話</span>我是<b>五</b>年級。我的情境是：<b>下課時，我從三樓教室走到一樓的合作社買點心，小包餅乾 30 元、大包 45 元。</b>我想知道<b>大包餅乾比較划算嗎</b>？我不確定<b>一包餅乾有幾片</b>，請陪我一起想。</div>
+  <div class="anim-up" style="--anim-delay:.25s">
+    <div class="q-pimi"><img data-lazysrc="assets/pimi-official-teal-pointer.png" alt="πmi" style="max-height:calc(12*var(--u));"><div class="q-pimi__t">πmi 問你問題，<br><b>就回答它，再接著聊</b></div></div>
+    <div class="x7-warn x7-warn--sm"><b>不要寫個人資料</b>名字、學校、電話都不要打進對話裡</div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>用漫畫例句示範；提醒 πmi 反問時要回答它、不要寫個人資料。<br><b>可以這樣說</b>「老師如果要問 πmi，會這樣打：我是五年級，我的情境是……我想知道大包餅乾比較划算嗎？我不確定一包有幾片，請陪我一起想。」<br>「πmi 會反問你，例如：你覺得一包大概有幾片？這時候就回答它，再接著聊。名字、學校、電話都不要打進去。」</div></aside>
+</section>
+
+<section data-sid="s33" class="slide" style="background:#FFFFFF;">
+<figure class="x7-qrmini anim-fade" style="--anim-delay:.3s">
+  <img class="st-qr-img" data-session alt="本場數感盃登入 QR code" hidden>
+  <div class="st-qr-missing x7-qrmini__miss" data-session hidden>登入 QR<br>未設定</div>
+  <figcaption>還沒登入？<br>掃這裡</figcaption>
+</figure>
+<div class="x7-ctimer" onclick="event.stopPropagation();">
+  <button class="x7-ctimer__adj" data-d="-60" aria-label="減 1 分鐘">−</button>
+  <button class="r2-timer x7-ctimer__t" data-sec="600">10:00</button>
+  <button class="x7-ctimer__adj" data-d="60" aria-label="加 1 分鐘">＋</button>
+</div>
+<div class="page-label"><span class="page-label__num">33</span><span class="page-label__bar"></span><span>和 πmi 聊</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">現在換你，把你的話打給 πmi</div>
+<div class="st-body"><div class="st-vsteps anim-up" style="max-width:calc(62*var(--u));margin:0 auto;">
+  <div class="st-vstep"><span class="st-vstep__n">1</span><span class="st-vstep__t">按「和 πmi 一起創意出題」<small>照學習單第四題打字、送出</small></span></div>
+  <div class="st-vstep"><span class="st-vstep__n">2</span><span class="st-vstep__t">πmi 問你問題，就回答它</span></div>
+  <div class="st-vstep"><span class="st-vstep__n">3</span><span class="st-vstep__t">不確定的數字，和 πmi 一起設定</span></div>
+</div>
+<div class="st-note anim-fade" style="--anim-delay:.4s;text-align:center;margin-top:calc(1.6*var(--u));">還沒登入的，下課老師幫你</div></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>每個人至少送出一次、收到 πmi 的回覆。計時器依剩下的時間調整（＋／−）。<br><b>可以這樣說</b>「現在換你。按『和 πmi 一起創意出題』，把學習單第四題打進去、送出。πmi 問你問題，就回答它；不確定的數字，和它一起設定。還沒登入好的舉手，老師過去幫你。」<br><b>參考</b>巡視：送出前看一眼有沒有寫個人資料；πmi 回覆後，提醒學生「回答它的問題」，不要一直按重送。登入卡住的記下來，中堂下課處理。</div></aside>
+</section>
+
+<section data-sid="s34" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">34</span><span class="page-label__bar"></span><span>第一堂收尾</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">下課前：對話留著，下一堂接著聊</div>
+<div class="st-body">
+  <figure class="st-fig st-fig--shot anim-up"><img data-lazysrc="assets/pimi-2027-buttons.png" alt="πmi 對話框下方的按鈕：上傳圖片、選要改的圖、繳交作品、重設歷程" style="max-height:none;width:calc(58*var(--u));"></figure>
+  <div class="x7-btnkey anim-up" style="--anim-delay:.2s">
+    <span class="st-btn st-btn--alt">重設歷程</span><span class="x7-btnkey__t">會清空對話，<b>不要按</b></span>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>第二堂要回到同一個對話，不要按「重設歷程」、不要開新對話。<br><b>可以這樣說</b>「下課前提醒一件事：這個對話要留著，下一堂我們接著聊。下面這個『重設歷程』會清空對話，千萬不要按。」<br><b>參考</b>中堂下課：協助還沒登入、卡住的學生。</div></aside>
+</section>
+
+<section data-sid="s35" class="slide probe-breather chap nx-no-br" style="background:#17293A;">
+<img data-lazysrc="assets/ch2-typing.jpg" alt="" class="chap__img anim-fade"><div class="chap__scrim"></div><div class="aicap aicap--onphoto">示意圖為 AI 生成</div>
+<div class="page-label"><span class="page-label__num">35</span><span class="page-label__bar"></span><span>第 2 堂</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="chap__head">
+      <div class="chap__num nx-num anim-drop">2</div>
+      <div class="chap__rule"></div>
+      <div class="chap__title">把題目寫完整</div>
+    </div>
+    <div class="chap__sub">寫出第一版題目，自己解一次</div>
+    <div class="chap__secs"><div class="chap__sec chap__sec--now"><b>2-1</b>四種卡關</div><div class="chap__sec"><b>2-2</b>寫題目、自己解</div><div class="chap__sec"><b>2-3</b>收尾與投稿</div></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>第二堂 0–7 分：四種卡關一起講，全部回到合作社的例子。<br><b>可以這樣說</b>「上一堂大家都有了題目的種子。這一堂要把題目寫完整，寫出第一版，再自己解一次。」</div></aside>
+</section>
+
+<section data-sid="s36" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">36</span><span class="page-label__bar"></span><span>四種卡關</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">出題時，最常卡在這四個地方</div>
+<div class="st-body"><div class="st-cards anim-up" style="--n:4;">
+  <div class="st-card"><div class="st-card__k">卡關 ①</div><div class="st-card__t">不知道<br>正確的數字</div></div>
+  <div class="st-card"><div class="st-card__k">卡關 ②</div><div class="st-card__t">知道，<br>但沒寫進題目</div></div>
+  <div class="st-card"><div class="st-card__k">卡關 ③</div><div class="st-card__t">算不出<br>一個答案</div></div>
+  <div class="st-card"><div class="st-card__k">卡關 ④</div><div class="st-card__t">數字<br>前後打架</div></div>
+</div>
+<div class="q-take anim-fade" style="--anim-delay:.4s">每一種，都用合作社的例子看怎麼突破</div></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>先看四種卡關全貌，接著一頁一頁講。<br><b>可以這樣說</b>「出題的時候，最常卡在這四個地方：不知道正確的數字、知道但沒寫進題目、算不出一個答案、數字前後打架。我們一個一個看怎麼突破。」</div></aside>
+</section>
+
+<section data-sid="s37" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">37</span><span class="page-label__bar"></span><span>四種卡關</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up"><span class="q-step-k">卡關 ①</span>不知道正確的數字</div>
+<div class="q-stuck">
+  <div class="q-stuck__bad anim-up"><div class="q-stuck__k">卡住了</div><div class="q-stuck__q">大包餅乾到底有幾片？<br>我不知道。</div><div class="q-stuck__why">片數不知道，就算不出哪個划算。</div></div>
+  <div class="q-stuck__arrow anim-fade">▶</div>
+  <div class="stepclick" data-n="1" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+    <div class="q-stuck__good stepitem"><div class="q-stuck__k">這樣突破</div><ul><li>回家<b>真的去數一次</b>，或看包裝上寫的</li><li>和 πmi 討論出<b>合理的數字</b>，題目寫「假設」</li></ul><div class="q-fix"><small>改成</small>假設小包有 10 片、大包有 18 片⋯⋯</div></div>
+    <div class="x7-hint">先想想看，再點一下</div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>先問學生怎麼辦，再點出突破方法。順便帶出「回家查完再投稿」。<br><b>可以這樣說</b>「大包餅乾到底有幾片？我不知道。怎麼辦？」（請學生說）→ 點<br>「可以回家真的去數一次，或看包裝；也可以和 πmi 討論一個合理的數字，題目寫『假設』。真的去數過，題目會更真實。今天寫不完也沒關係，回家查完再投稿。」<br><b>參考</b>投稿截止 2027/1/20 17:00。</div></aside>
+</section>
+
+<section data-sid="s38" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">38</span><span class="page-label__bar"></span><span>四種卡關</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up"><span class="q-step-k">卡關 ②</span>知道，但沒寫進題目</div>
+<div class="q-stuck">
+  <div class="q-stuck__bad anim-up"><div class="q-stuck__k">卡住了</div><div class="q-stuck__q">「大包餅乾比較划算嗎？」</div><div class="q-stuck__why">你知道價錢和片數，可是解題的人不知道。</div></div>
+  <div class="q-stuck__arrow anim-fade">▶</div>
+  <div class="stepclick" data-n="1" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+    <div class="q-stuck__good stepitem"><div class="q-stuck__k">這樣突破</div><ul><li>假裝自己是解題的人，<b>只看題目上寫的字</b>，自己解解看</li><li>解不出來的地方，就是<b>漏掉的條件</b>，把它補進題目</li></ul><div class="q-fix"><small>改成</small>小包餅乾 30 元有 10 片，大包 45 元有 18 片，哪一種比較划算？</div></div>
+    <div class="x7-hint">先想想看，再點一下</div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>出題的人腦中有很多資訊，常常忘了寫進題目。突破方法是自己先當一次解題的人。πmi 也會請孩子自己解，所以統一說「自己解解看」。<br><b>可以這樣說</b>「『大包餅乾比較划算嗎？』這題你們解得出來嗎？」（解不出來）「為什麼？我們腦中知道價錢和片數，可是題目上沒寫。」→ 點<br>「所以寫完題目，要假裝自己是解題的人，只看題目上寫的字解解看。解不出來的地方，就是漏掉的條件。」</div></aside>
+</section>
+
+<section data-sid="s39" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">39</span><span class="page-label__bar"></span><span>四種卡關</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up"><span class="q-step-k">卡關 ③</span>算不出一個答案</div>
+<div class="q-stuck">
+  <div class="q-stuck__bad anim-up"><div class="q-stuck__k">卡住了</div><div class="q-stuck__q">「哪一種餅乾最好吃？」</div><div class="q-stuck__why">好不好吃，每個人的答案都不一樣，算不出來。</div></div>
+  <div class="q-stuck__arrow anim-fade">▶</div>
+  <div class="stepclick" data-n="1" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+    <div class="q-stuck__good stepitem"><div class="q-stuck__k">這樣突破</div><ul><li>改成<b>算得出來</b>的問題</li></ul><div class="q-fix"><small>改成</small>哪一種餅乾比較划算？<br>帶 100 元，最多能買幾包餅乾？</div></div>
+    <div class="x7-hint">先想想看，再點一下</div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>目標要是一個算得出來的量（多少錢、幾包、幾分鐘……），不是喜好。<br><b>可以這樣說</b>「『哪一種餅乾最好吃？』這題的答案是什麼？」（每個人不一樣）→ 點<br>「好不好吃算不出來。改成算得出來的問題：哪一種比較划算？帶 100 元最多能買幾包？」<br><b>參考</b>帶 100 元最多買幾包：全買小包 3 包＝90 元，所以最多 3 包。</div></aside>
+</section>
+
+<section data-sid="s40" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">40</span><span class="page-label__bar"></span><span>四種卡關</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up"><span class="q-step-k">卡關 ④</span>數字前後打架</div>
+<div class="q-stuck">
+  <div class="q-stuck__bad anim-up"><div class="q-stuck__k">卡住了</div><div class="q-stuck__q">「帶 50 元買 2 包大包，<br>還剩多少錢？」</div><div class="q-stuck__why">2 包大包要 90 元，50 元根本不夠。</div></div>
+  <div class="q-stuck__arrow anim-fade">▶</div>
+  <div class="stepclick" data-n="1" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+    <div class="q-stuck__good stepitem"><div class="q-stuck__k">這樣突破</div><ul><li>出完題目，<b>自己先算一次</b></li><li>發現打架，就改條件</li></ul><div class="q-fix"><small>改成</small>帶 100 元買 2 包大包，還剩多少錢？（10 元）</div></div>
+    <div class="x7-hint">先想想看，再點一下</div>
+  </div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>這就是為什麼每個人都要自己解一次：自己算過，才抓得到數字打架。<br><b>可以這樣說</b>「『帶 50 元買 2 包大包，還剩多少錢？』算算看。」（不夠）→ 點<br>「2 包大包要 90 元，50 元根本不夠，數字打架了。出完題目自己先算一次，發現打架就改條件，例如改成帶 100 元。」<br><b>參考</b>帶 100 元買 2 包大包，剩 10 元。</div></aside>
+</section>
+
+<section data-sid="s41" class="slide" style="background:#FFFFFF;">
+<figure class="x7-qrmini anim-fade" style="--anim-delay:.3s">
+  <img class="st-qr-img" data-session alt="本場數感盃登入 QR code" hidden>
+  <div class="st-qr-missing x7-qrmini__miss" data-session hidden>登入 QR<br>未設定</div>
+  <figcaption>還沒登入？<br>掃這裡</figcaption>
+</figure>
+<div class="x7-ctimer" onclick="event.stopPropagation();">
+  <button class="x7-ctimer__adj" data-d="-60" aria-label="減 1 分鐘">−</button>
+  <button class="r2-timer x7-ctimer__t" data-sec="1200">20:00</button>
+  <button class="x7-ctimer__adj" data-d="60" aria-label="加 1 分鐘">＋</button>
+</div>
+<div class="page-label"><span class="page-label__num">41</span><span class="page-label__bar"></span><span>寫題目</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">回到剛剛的對話，寫出第一版題目</div>
+<div class="st-2col" style="grid-template-columns:minmax(0,1fr) calc(22*var(--u));">
+  <div class="st-vsteps anim-up">
+    <div class="st-vstep"><span class="st-vstep__n">1</span><span class="st-vstep__t">回到第一堂的對話<small>不要開新的對話</small></span></div>
+    <div class="st-vstep"><span class="st-vstep__n">2</span><span class="st-vstep__t">和 πmi 把題目寫完整<small>用四種卡關檢查，數字補齊</small></span></div>
+    <div class="st-vstep"><span class="st-vstep__n">3</span><span class="st-vstep__t">把題目寫在學習單第五題</span></div>
+    <div class="st-vstep"><span class="st-vstep__n">4</span><span class="st-vstep__t">自己解一次<small>寫在第六題：算法和答案</small></span></div>
+  </div>
+  <div class="q-chips anim-fade" style="--anim-delay:.3s;flex-direction:column;align-items:flex-start;"><span class="q-chips__k">檢查一下：</span><span>① 數字都有了</span><span>② 條件都寫進題目</span><span>③ 算得出一個答案</span><span>④ 數字沒有打架</span></div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>第二堂 7–27 分（20 分鐘）。核心目標：每個人寫出第一版完整題目，並且自己解一次。<br><b>可以這樣說</b>「現在回到第一堂的對話，不要開新的。和 πmi 把題目寫完整，寫在學習單第五題，用這四個檢查打勾。寫好以後，第六題自己解一次，寫下算法和答案。」<br><b>參考</b>投稿要附參考解；自己解也能抓出數字打架。巡視時，請學生把題目念給你聽，問「只看這些字，算得出來嗎？」。先寫完的，翻下一頁給他們挑戰。</div></aside>
+</section>
+
+<section data-sid="s42" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">42</span><span class="page-label__bar"></span><span>寫完的人</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">寫完的人，可以挑戰</div>
+<div class="st-body"><div class="st-cards anim-up" style="--n:3;">
+  <div class="st-card"><div class="st-card__k">挑戰 1</div><div class="st-card__t">讓題目升級</div><div class="st-card__b">加限制、加選擇、<br>反過來問、比一比</div></div>
+  <div class="st-card"><div class="st-card__k">挑戰 2</div><div class="st-card__t">請 πmi 生一張圖</div><div class="st-card__b">把你的題目情境畫出來，<br>投稿要附一張配圖</div></div>
+  <div class="st-card"><div class="st-card__k">挑戰 3</div><div class="st-card__t">找同學交換解</div><div class="st-card__b">找也完成題目的同學，<br>交換解看看</div></div>
+</div></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>學生寫題時投影這頁。三個都是選做。<br><b>可以這樣說</b>「已經寫完、也自己解過的人，可以挑戰這三件事：讓題目升級；請 πmi 幫你的題目生一張圖，投稿要附配圖；或是找也寫完的同學交換解解看，寫在學習單第七題。」<br><b>參考</b>升級直接跟 πmi 聊，不用寫在學習單上。交換解時在自己的學習單上解同學的題，先別看他的答案；解不出來的地方，就是題目可以再改的地方。</div></aside>
+</section>
+
+<section data-sid="s43" class="slide probe-breather" style="background:#17293A;">
+<div class="page-label"><span class="page-label__num">43</span><span class="page-label__bar"></span><span>收尾</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame" style="justify-content:center;align-items:center;text-align:center;">
+<div class="st-big anim-up">出題和解題，<br>哪一個比較難？</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>第二堂 27–40 分：提問延伸 2／三句習慣 1／投稿 5／收機 3／緩衝 2。<br><b>可以這樣說</b>「今天大家當了一次出題的人。舉手：覺得出題比較難的？解題比較難的？」（多半說出題）「為什麼？」（追問一位）</div></aside>
+</section>
+
+<section data-sid="s44" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">44</span><span class="page-label__bar"></span><span>收尾</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">今天為了出一題，你做了哪些事？</div>
+<div class="st-body">
+<div class="stepclick" data-n="6" onclick="var n=+this.dataset.n,k=(+this.dataset.k||0)+1;if(k>n)return;this.dataset.k=k;this.classList.add('s'+k);if(k===n){this.classList.add('is-done');this.closest('.slide').classList.add('is-stepdone');}event.stopPropagation();">
+  <div class="q-did">
+    <div class="q-did__i q-did__i--make stepitem"><small>出題的人</small>列出<br>看到的資訊</div>
+    <div class="q-did__i q-did__i--make stepitem"><small>出題的人</small>想出<br>好奇的問題</div>
+    <div class="q-did__i q-did__i--make stepitem"><small>出題的人</small>和 πmi<br>定出數字</div>
+    <div class="q-did__i q-did__i--solve stepitem"><small>解題的人</small>自己<br>解一次</div>
+    <div class="q-did__i q-did__i--solve stepitem"><small>解題的人</small>發現打架，<br>回頭改</div>
+    <div class="q-did__take stepitem">出一題，要在<b>出題的人</b>和<b>解題的人</b>之間來回想好幾遍<br>出一個好題目，常常比寫好幾題練到更多</div>
+  </div>
+  <div class="x7-hint">點一下，出現下一件事</div>
+</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>讓學生先說，再一格一格點出來對照。講學生自己數得出來的經驗；不要說「出題會讓成績變好」（研究沒有這樣證明）。<br><b>可以這樣說</b>「今天為了出一題，你做了哪些事？」（學生說）→ 一格一格點<br>「你們看，前三件是出題的人在做的，後兩件是解題的人在做的。出一題，要在這兩邊來回想好幾遍。所以出一個好題目，常常比寫好幾題練到更多。」</div></aside>
+</section>
+
+<section data-sid="s45" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">45</span><span class="page-label__bar"></span><span>收尾</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">把這三句話，變成你的習慣</div>
+<div class="st-body">
+<div class="q-habit anim-up">
+  <div>我注意到⋯⋯<small>看到的數字、規則、怪怪的地方</small></div>
+  <div>我好奇⋯⋯<small>想知道多少、多久、夠不夠</small></div>
+  <div>如果不是<br>這樣呢？<small>換一個條件，會怎樣</small></div>
+</div>
+<div class="q-take anim-fade" style="--anim-delay:.4s">生活裡，隨時都可以出題</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>三句話就是今天出題四步的前兩步，也呼應開場筆芯盒的示範。<br><b>可以這樣說</b>「記得開場老師說的筆芯盒嗎？我注意到、我好奇、如果不是這樣呢？下次排隊、搭車、買東西的時候，在心裡說一次這三句話，生活裡隨時都可以出題。」</div></aside>
+</section>
+
+<section data-sid="s46" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">46</span><span class="page-label__bar"></span><span>投稿</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">回家把題目做完，投稿數感盃<small>「繳交作品」在 πmi 對話框下面</small></div>
+<div class="st-body">
+  <div class="st-steps anim-up" style="--n:4;">
+    <div class="st-step"><div class="st-step__n">1</div><div class="st-step__t">和 πmi 把題目＋參考解定稿</div></div>
+    <div class="st-step"><div class="st-step__n">2</div><div class="st-step__t">按「繳交作品」</div></div>
+    <div class="st-step"><div class="st-step__n">3</div><div class="st-step__t">填寫報名資料</div></div>
+    <div class="st-step"><div class="st-step__n">4</div><div class="st-step__t">選一張配圖</div></div>
+  </div>
+  <figure class="st-fig st-fig--shot anim-up" style="--anim-delay:.25s;margin-top:calc(2.4*var(--u));"><img data-lazysrc="assets/pimi-2027-buttons.png" alt="πmi 對話框下方的「繳交作品」「重設歷程」按鈕" style="max-height:none;width:calc(46*var(--u));"></figure>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>交出去的是三樣：題目、配圖、參考解。第 3、4 步畫面以平台實際為準（上課前實機點一次）。<br><b>可以這樣說</b>「題目做完，就可以投稿數感盃。和 πmi 把題目和參考解定稿以後，按對話框下面的『繳交作品』，填報名資料、選一張配圖，就完成了。」<br><b>參考</b>依 2027 官網 FAQ。新詩和創意出題可以各投一件；截止前可以重交，以最後一件為準。歷程後台會自動記錄，不用截圖。</div></aside>
+</section>
+
+<section data-sid="s47" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">47</span><span class="page-label__bar"></span><span>投稿</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">投稿前，記得這幾件事</div>
+<div class="st-2col" style="grid-template-columns:1fr calc(18*var(--u));">
+  <div class="st-remind anim-up">
+    <span class="st-remind__k st-remind__k--alert">截止投稿</span><span class="st-remind__v"><b>2027/1/20 17:00</b> 前都可以回來修改、重新繳交</span>
+    <span class="st-remind__k">題目更真實</span><span class="st-remind__v">不確定的數字，回家真的去數、去查</span>
+    <span class="st-remind__k">自己解一次</span><span class="st-remind__v">AI 也會算錯，參考解要自己確認</span>
+    <span class="st-remind__k">不要重設歷程</span><span class="st-remind__v">和 πmi 的對話，就是一半的分數</span>
+    <span class="st-remind__k">同意書</span><span class="st-remind__v">交件後，請爸媽<span class="x7-m-school">和老師</span>幫忙上傳<b>同意書</b>，報名才算完成</span>
+  </div>
+  <figure class="st-fig anim-fade" style="--anim-delay:.3s"><img data-lazysrc="assets/p73_1.png" alt=""></figure>
+</div>
+<div class="x7-warn x7-warn--sm anim-up" style="--anim-delay:.4s"><b>不要寫個人資料</b>對話和題目裡，不要寫自己的名字、學校、電話、地址</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>評分一半看作品、一半看和 AI 的互動歷程，所以不要重設歷程。<br><b>可以這樣說</b>「投稿前記得幾件事：1 月 20 日下午 5 點前都可以回來改；不確定的數字回家真的去數；參考解要自己算過，AI 也會算錯；不要重設歷程，對話也是分數的一半；交件後請爸媽幫忙上傳同意書。」<br><b>參考</b>創意出題獎項：每組優選 1 名、佳作 4 名，另有決選評審特殊獎；創意出題沒有入圍階段。得獎題目之後會公開給大家挑戰。</div></aside>
+</section>
+
+<section data-sid="s48" class="slide" style="background:#FFFFFF;">
+<div class="page-label"><span class="page-label__num">48</span><span class="page-label__bar"></span><span>下課提醒</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">下課前</div>
+<div class="st-body"><div class="st-vsteps anim-up" style="max-width:calc(60*var(--u));margin:0 auto;">
+  <div class="st-vstep"><span class="st-vstep__n">1</span><span class="st-vstep__t">對話不要刪，回家還能接著寫</span></div>
+  <div class="st-vstep"><span class="st-vstep__n">2</span><span class="st-vstep__t">登出帳號<span class="x7-m-school">、正確關機，平板交回</span></span></div>
+  <div class="st-vstep"><span class="st-vstep__n">3</span><span class="st-vstep__t"><span class="x7-m-school">學習單依老師指示收好或繳交</span><span class="x7-m-workshop">學習單帶回家，投稿前再對一次</span></span></div>
+</div></div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>維持這頁直到收齊。<br><b>可以這樣說</b>「最後三件事：對話不要刪，回家還能接著寫；登出帳號、正確關機，平板交回；學習單依老師說的收好。」<br><b>參考</b>入校：依學校安排收平板與學習單。工作坊：學習單讓孩子帶回家，回家和家長一起完成投稿。</div></aside>
+</section>
+
+<section data-sid="s49" class="slide" style="background:#FFFFFF;">
+
+<div class="page-label"><span class="page-label__num">49</span><span class="page-label__bar"></span><span>更多資源</span></div>
+<div class="brand-footer"><svg class="brand-logo" viewBox="0 0 162.16 45.83" role="img" aria-label="數感實驗室 NUMERACY LAB"><use href="#nl-logo"/></svg></div>
+<div class="slide-frame">
+<div class="st-hero anim-up">回家還想多看看？<small>用平板或手機掃 QR code</small></div>
+<div class="st-body">
+<div class="x7-qrs anim-up" style="--anim-delay:.15s">
+  <a class="x7-qr" href="https://ai-award.numeracylab.com/" target="_blank" rel="noopener"><svg class="x7-qr__svg" role="img" aria-label="QR code" shape-rendering="crispEdges" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#17293a" d="M2 2.5h7m2 0h1m5 0h4m3 0h7m-29 1h1m5 0h1m1 0h2m2 0h3m1 0h1m1 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m5 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h3m3 0h1m-21 1h1m5 0h1m1 0h1m1 0h1m6 0h1m3 0h2m2 0h3m-28 1h1m1 0h1m2 0h1m2 0h1m3 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m-24 1h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h1m1 0h1m2 0h2m-25 1h2m2 0h1m2 0h1m5 0h1m6 0h3m1 0h2m-20 1h2m3 0h1m1 0h1m1 0h2m3 0h1m1 0h2m4 0h1m-27 1h1m1 0h1m4 0h1m7 0h4m1 0h3m2 0h2m-24 1h3m2 0h1m1 0h1m2 0h2m3 0h2m1 0h4m-25 1h1m2 0h1m1 0h1m1 0h4m2 0h1m2 0h1m2 0h3m2 0h1m1 0h1m-29 1h1m3 0h1m1 0h2m1 0h1m7 0h1m2 0h1m4 0h2m-27 1h5m4 0h1m2 0h4m2 0h5m1 0h1m1 0h3m-29 1h2m1 0h1m1 0h4m6 0h1m1 0h6m1 0h2m2 0h1m-29 1h1m1 0h3m2 0h2m1 0h4m2 0h1m2 0h2m1 0h1m-23 1h1m3 0h1m1 0h1m4 0h1m2 0h1m2 0h1m1 0h6m1 0h3m-21 1h1m5 0h2m2 0h1m1 0h1m3 0h2m-26 1h7m4 0h2m2 0h6m1 0h1m1 0h3m-27 1h1m5 0h1m3 0h1m3 0h3m1 0h3m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m3 0h5m1 0h1m1 0h8m1 0h2m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h5m1 0h2m3 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h3m1 0h9m-28 1h1m5 0h1m2 0h2m1 0h2m1 0h2m1 0h1m2 0h6m1 0h1m-29 1h7m1 0h4m3 0h1m1 0h1m3 0h1m2 0h1m1 0h1"/></svg><b>數感盃官網</b><span>創作與投稿、作品集錦</span></a>
+  <a class="x7-qr" href="https://drive.google.com/file/d/1K6I42LfX7c-aFA8U96gxwkVSDD3Zj9ci/view" target="_blank" rel="noopener"><svg class="x7-qr__svg" role="img" aria-label="QR code" shape-rendering="crispEdges" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#17293a" d="M2 2.5h7m2 0h3m3 0h2m1 0h2m2 0h1m3 0h2m2 0h7m-37 1h1m5 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h2m1 0h3m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h5m2 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h5m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h2m3 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h1m1 0h3m3 0h1m1 0h1m5 0h1m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h1m5 0h1m5 0h1m4 0h2m-29 1h1m5 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h3m-36 1h2m1 0h1m1 0h1m1 0h1m1 0h2m9 0h1m1 0h2m1 0h1m5 0h2m1 0h2m-36 1h3m1 0h1m1 0h2m3 0h2m4 0h1m2 0h1m1 0h1m2 0h6m1 0h1m2 0h2m-37 1h1m1 0h3m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m2 0h2m2 0h2m1 0h1m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h2m2 0h1m6 0h1m1 0h1m4 0h1m2 0h2m1 0h2m1 0h2m1 0h1m-34 1h3m4 0h3m2 0h1m1 0h3m3 0h1m3 0h3m1 0h1m1 0h1m-31 1h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h5m1 0h2m-34 1h1m3 0h2m3 0h1m3 0h4m3 0h1m3 0h1m1 0h1m1 0h1m1 0h4m-37 1h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h1m2 0h1m2 0h3m1 0h1m1 0h5m1 0h2m-36 1h1m3 0h2m1 0h1m1 0h1m2 0h2m3 0h2m1 0h5m1 0h1m1 0h2m3 0h1m1 0h1m-36 1h2m4 0h3m1 0h3m2 0h1m1 0h2m1 0h4m3 0h4m1 0h2m2 0h1m-36 1h2m2 0h1m2 0h4m2 0h1m4 0h2m1 0h1m1 0h1m1 0h3m3 0h2m2 0h1m-36 1h2m1 0h3m1 0h2m1 0h2m2 0h5m2 0h6m1 0h2m1 0h2m-33 1h1m1 0h1m7 0h1m1 0h2m4 0h2m1 0h2m1 0h4m3 0h1m1 0h1m-34 1h1m3 0h3m2 0h1m4 0h1m2 0h1m3 0h1m2 0h1m1 0h2m2 0h3m2 0h1m-36 1h2m6 0h2m1 0h5m3 0h1m1 0h3m3 0h1m1 0h4m1 0h1m-36 1h2m1 0h1m2 0h1m4 0h3m1 0h5m1 0h4m2 0h1m2 0h1m4 0h2m-37 1h2m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m2 0h2m-30 1h1m3 0h1m1 0h1m4 0h1m1 0h2m5 0h3m3 0h3m2 0h1m3 0h2m-37 1h1m1 0h1m4 0h1m1 0h2m1 0h4m2 0h1m1 0h1m1 0h3m1 0h7m1 0h1m-35 1h1m1 0h1m1 0h3m4 0h2m4 0h2m3 0h1m1 0h3m1 0h5m1 0h3m-29 1h3m3 0h4m1 0h2m2 0h1m1 0h1m2 0h1m3 0h1m-33 1h7m2 0h1m1 0h1m2 0h3m2 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m2 0h1m1 0h2m3 0h5m2 0h1m3 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m3 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h6m1 0h3m-37 1h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m3 0h2m5 0h2m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h7m1 0h2m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m3 0h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m2 0h1m-37 1h7m1 0h2m1 0h2m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1"/></svg><b>數感盃徵件簡章</b><span>比賽規則一次看</span></a>
+  <a class="x7-qr" href="https://www.facebook.com/numeracylab/" target="_blank" rel="noopener"><svg class="x7-qr__svg" role="img" aria-label="QR code" shape-rendering="crispEdges" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#17293a" d="M2 2.5h7m4 0h3m3 0h4m1 0h7m-29 1h1m5 0h1m6 0h3m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m4 0h2m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m4 0h1m3 0h2m-21 1h1m1 0h5m4 0h2m2 0h1m1 0h3m2 0h5m-26 1h2m4 0h3m1 0h1m1 0h1m2 0h4m1 0h4m3 0h1m-28 1h1m1 0h1m1 0h2m1 0h2m1 0h5m1 0h1m2 0h1m-20 1h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m-27 1h3m2 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m5 0h2m-25 1h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h7m1 0h1m3 0h1m-29 1h1m1 0h2m1 0h2m1 0h1m3 0h1m2 0h3m2 0h2m1 0h1m1 0h2m-27 1h1m2 0h3m1 0h2m1 0h2m2 0h2m2 0h3m2 0h2m2 0h1m-28 1h1m1 0h1m3 0h1m1 0h2m1 0h2m3 0h2m1 0h1m3 0h1m1 0h2m-27 1h5m4 0h2m1 0h3m1 0h1m2 0h6m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h5m3 0h2m1 0h1m2 0h1m-27 1h1m1 0h1m1 0h1m3 0h6m5 0h2m1 0h3m2 0h1m-28 1h1m1 0h2m2 0h1m4 0h1m2 0h2m1 0h1m1 0h6m1 0h3m-21 1h1m1 0h3m3 0h3m1 0h1m3 0h5m-29 1h7m2 0h2m1 0h1m2 0h2m2 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h2m2 0h1m1 0h2m3 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h7m1 0h1m1 0h1m1 0h1m2 0h1m1 0h4m-29 1h1m1 0h3m1 0h1m1 0h5m2 0h1m5 0h7m-28 1h1m5 0h1m2 0h1m3 0h1m6 0h1m2 0h1m1 0h1m1 0h1m-28 1h7m1 0h2m4 0h4m1 0h1m3 0h4"/></svg><b>數感實驗室粉絲團</b><span>Facebook</span></a>
+  <a class="x7-qr" href="https://www.youtube.com/playlist?list=PLzA1Q82AYGfawXKpw57B13p-HowPgu1xw" target="_blank" rel="noopener"><svg class="x7-qr__svg" role="img" aria-label="QR code" shape-rendering="crispEdges" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#17293a" d="M2 2.5h7m1 0h1m2 0h3m2 0h4m3 0h1m1 0h2m1 0h1m1 0h7m-37 1h1m5 0h1m3 0h2m1 0h2m1 0h1m3 0h1m3 0h2m2 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h5m6 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h2m3 0h5m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m6 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m2 0h3m1 0h2m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m4 0h3m1 0h5m2 0h1m2 0h1m-28 1h1m3 0h1m1 0h4m2 0h1m2 0h1m2 0h1m2 0h3m2 0h1m1 0h6m2 0h1m-37 1h1m2 0h1m3 0h1m1 0h2m1 0h1m3 0h2m1 0h4m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m-36 1h1m2 0h1m2 0h6m1 0h1m2 0h2m2 0h2m1 0h2m1 0h2m3 0h1m1 0h2m-33 1h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h2m2 0h2m1 0h1m1 0h2m2 0h1m2 0h3m-36 1h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h3m2 0h4m-36 1h1m2 0h1m5 0h4m2 0h2m2 0h1m2 0h7m2 0h2m1 0h1m-36 1h1m2 0h2m1 0h3m4 0h4m1 0h1m2 0h1m1 0h2m2 0h1m3 0h5m-36 1h1m1 0h1m1 0h1m2 0h2m7 0h1m3 0h2m1 0h2m1 0h1m3 0h3m1 0h1m-34 1h1m3 0h2m5 0h1m1 0h3m2 0h3m1 0h1m2 0h6m1 0h2m1 0h1m-37 1h6m4 0h3m5 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m-36 1h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m1 0h5m1 0h1m4 0h2m-34 1h1m1 0h3m10 0h7m2 0h1m5 0h2m2 0h2m-36 1h3m3 0h2m1 0h1m1 0h2m3 0h2m3 0h4m4 0h3m-32 1h2m1 0h3m6 0h1m1 0h3m5 0h2m1 0h5m1 0h2m2 0h2m-35 1h1m1 0h3m2 0h1m3 0h1m1 0h3m2 0h6m1 0h1m1 0h6m-33 1h2m6 0h1m1 0h4m1 0h3m1 0h1m2 0h1m1 0h4m1 0h2m1 0h1m-35 1h2m2 0h1m1 0h2m1 0h7m2 0h7m2 0h5m1 0h2m1 0h1m-37 1h1m2 0h2m2 0h6m3 0h1m2 0h5m1 0h1m1 0h2m1 0h1m1 0h1m-31 1h1m3 0h1m1 0h4m2 0h1m1 0h3m2 0h3m2 0h3m2 0h2m1 0h1m-25 1h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h3m1 0h2m2 0h2m-36 1h4m2 0h2m2 0h3m1 0h2m1 0h3m1 0h4m1 0h1m1 0h6m-26 1h3m5 0h2m3 0h1m1 0h1m1 0h4m3 0h1m2 0h1m-36 1h7m1 0h2m3 0h1m1 0h2m1 0h1m1 0h5m3 0h1m1 0h1m1 0h1m2 0h1m-36 1h1m5 0h1m2 0h5m1 0h2m4 0h2m5 0h1m3 0h3m-35 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h7m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h3m3 0h6m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m6 0h1m1 0h1m1 0h2m1 0h2m1 0h4m2 0h2m3 0h1m-35 1h1m5 0h1m2 0h1m2 0h1m1 0h11m4 0h2m1 0h1m1 0h2m-36 1h7m1 0h2m6 0h1m2 0h6m2 0h1m1 0h1m1 0h1m3 0h2"/></svg><b>AI 數感小學堂</b><span>YouTube 免費課程</span></a>
+</div>
+</div>
+</div>
+
+<aside class="plan-note"><div class="plan-note__source"><b>講者備註</b><b>重點</b>結尾資源頁，QR 點一下也能直接開。<br><b>可以這樣說</b>「回家還想多看看，可以掃這些 QR code：官網有投稿入口和歷屆作品，還有比賽簡章、粉絲團和 YouTube 免費課程。」<br><b>參考</b>官網、徵件簡章（Google 雲端公開連結）、數感實驗室 FB 粉絲團、AI 數感小學堂 YouTube 播放清單。</div></aside>
+</section>
+
+</div>
+
+<script id="deck-edits" type="application/json">{
+ "deck": "AI數感盃出題體驗課",
+ "saved": "",
+ "note": "老師在編輯模式改的字；o＝原文、h＝改成。AI 改版前要先併入 HTML",
+ "edits": {}
+}</script>
+<script src="lib/qrcode.min.js"></script>
+<script>window.__MASTER = {"edits": {"4:4": {"h": "你的答案是？", "o": "算得出來嗎？你會想知道這個答案嗎？"}}, "images": {}};</script>
+<script src="local-db.js"></script>
+<script src="keymap.js"></script>
+<script src="cloud.js"></script>
+<script src="lazyload.js"></script>
