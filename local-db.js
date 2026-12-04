@@ -3,6 +3,8 @@
  *   - 場次、講師都存在「這台電腦的這個瀏覽器」（localStorage），不會傳到網路上，別台電腦看不到
  *   - 母版文字（master/content）是匯出時寫死的 window.__MASTER，網頁上不能改
  * 換電腦或清除瀏覽資料，就要重新設定場次。
+ * 預設場次：匯出時從 claude.ai 版複製的場次（window.__PRESET，來自 sessions_snapshot.json），
+ *   每台電腦一打開就有；在這台電腦改過就以本機為準，刪除只會在這台電腦藏起來。
  */
 (function () {
   if (window.claude && window.claude.use) return;          // 在 claude.ai 裡就用真的
@@ -13,6 +15,14 @@
     try { localStorage.setItem(KEY, JSON.stringify(o)); }
     catch (e) { var err = new Error('quota'); err.code = 'quota_exceeded'; throw err; }
   }
+  var PRESET = window.__PRESET || {};
+  function view(col) {                                       // 預設場次＋本機場次（同 id 以本機為準）
+    var out = {}, pre = PRESET[col] || {}, loc = load()[col] || {};
+    Object.keys(pre).forEach(function (id) { out[id] = pre[id]; });
+    Object.keys(loc).forEach(function (id) { out[id] = loc[id]; });
+    Object.keys(out).forEach(function (id) { if (out[id] && out[id].__deleted) delete out[id]; });
+    return out;
+  }
   function genId() { return 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function clone(x) { return x == null ? x : JSON.parse(JSON.stringify(x)); }
 
@@ -22,7 +32,7 @@
       id: id,
       get: async function () {
         if (path === 'master/content') { var m = window.__MASTER || null; return { exists: !!m, data: function () { return clone(m); } }; }
-        var all = load(), d = (all[col] || {})[id];
+        var d = view(col)[id];
         return { exists: !!d, data: function () { return clone(d); } };
       },
       set: async function (body) {
@@ -30,7 +40,9 @@
         var all = load(); all[col] = all[col] || {}; all[col][id] = clone(body); store(all);
       },
       delete: async function () {
-        var all = load(); if (all[col]) { delete all[col][id]; store(all); }
+        var all = load(); all[col] = all[col] || {};
+        if ((PRESET[col] || {})[id]) all[col][id] = { __deleted: true }; else delete all[col][id];
+        store(all);
       }
     };
   }
@@ -39,7 +51,7 @@
       orderBy: function () { return q; },
       limit: function () { return q; },
       get: async function () {
-        var m = load()[col] || {};
+        var m = view(col);
         var docs = Object.keys(m).map(function (id) { return { id: id, data: function () { return clone(m[id]); } }; });
         docs.sort(function (a, b) { return String(b.data().updated || '').localeCompare(String(a.data().updated || '')); });
         return { docs: docs };
